@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FY26 Master Recruit Training Schedule Matrix - Live Tracker</title>
+<title>Master Recruit Training Schedule Matrix - Live Tracker</title>
 <style>
   :root{
     --tan:#c4bc96; --tan-dk:#948a54; --grey:#d9d9d9; --grey-mid:#a6a6a6;
@@ -367,6 +367,117 @@
      font-family:Roboto,Arial,sans-serif;}
   .agap{padding:14px;text-align:center;color:#9aa0a6;font-size:12px;
      font-family:Roboto,Arial,sans-serif;}
+
+  /* ===== v3 additions: FY27 MPP, holidays, series, search, strip ===== */
+  .oth{opacity:.38;}
+  .serseg button{min-width:52px;}
+  .serbtn{border:1px solid #1a73e8;background:#fff;color:#1a73e8;
+     font-family:Roboto,Arial,sans-serif;font-size:11.5px;font-weight:600;
+     padding:5px 10px;cursor:pointer;border-radius:0;}
+  .serbtn:first-child{border-radius:999px 0 0 999px;border-right:0;}
+  .serbtn:last-child{border-radius:0 999px 999px 0;}
+  .serbtn.on{background:#1a73e8;color:#fff;}
+  .serpair{display:inline-flex;flex:0 0 auto;}
+  .serrow{display:flex;align-items:center;justify-content:space-between;gap:8px;
+     margin:0 0 5px;font-family:Roboto,Arial,sans-serif;font-size:10px;
+     color:#80868b;text-transform:uppercase;letter-spacing:.5px;}
+  .serrow .serbtn{font-size:11px;padding:3px 10px;}
+
+  td.cell.hol{box-shadow:inset 0 5px 0 #ef9f27;}
+  .holt{float:right;clear:right;font-family:Arial,sans-serif;font-weight:700;
+     font-size:7px;background:#fac775;color:#412402;border-radius:999px;
+     padding:0 4px;line-height:10px;margin:1px 0 0 3px;}
+  .mg td.c.hol{box-shadow:inset 0 4px 0 #ef9f27;}
+  .holb{background:#fac775;color:#412402;font-family:Roboto,Arial,sans-serif;
+     font-size:12px;font-weight:600;line-height:1.35;padding:6px 10px;
+     border-radius:6px;margin:0 0 6px;}
+  .holb b{font-weight:800;}
+  .holchip{display:inline-block;background:#fac775;color:#412402;
+     font-family:Arial,sans-serif;font-size:10px;font-weight:700;
+     border-radius:999px;padding:1px 8px;white-space:nowrap;}
+  .planchip{display:inline-block;background:#e0e0e0;color:#333;
+     font-family:Arial,sans-serif;font-size:9px;font-weight:700;
+     border-radius:999px;padding:1px 7px;white-space:nowrap;}
+
+  /* rail: MPP dates */
+  .rl .g,.rl .ph{display:block;}
+  .rl .more{font-size:8.5px;color:#1a73e8;display:block;}
+  .rl .info{flex:1;}
+  .mpp{margin-top:4px;border-top:1px solid #ddd;padding-top:3px;font-size:9.5px;
+     line-height:1.5;}
+  .mpp div{display:flex;justify-content:space-between;gap:6px;padding:1px 4px;}
+  .mpp div:nth-child(even){background:rgba(0,0,0,.035);}
+  .mpp i{font-style:normal;color:#666;}
+  .mpp .hd{color:#412402;background:#fac775;border-radius:3px;padding:0 3px;}
+  .mpp .src{display:block;color:#777;font-size:8px;margin-top:2px;}
+
+  /* summary strip */
+  .strip{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+     border:2px solid #000;background:#fff4c2;padding:6px 10px;margin:0 0 10px;
+     font-family:Arial,Helvetica,sans-serif;font-size:12px;}
+  .strip .sn{font-weight:700;font-size:14px;}
+  .strip .sk{color:#555;font-size:10px;text-transform:uppercase;
+     letter-spacing:.4px;margin-right:4px;}
+  .strip .sv{font-weight:700;}
+  .strip .asof{color:#777;font-size:10px;margin-left:auto;}
+
+  /* search */
+  .qwrap{flex:1 1 220px;min-width:180px;max-width:420px;position:relative;}
+  #q{width:100%;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+     padding:6px 28px 6px 10px;border:1px solid #948a54;border-radius:999px;
+     background:#fff;}
+  #qx{position:absolute;right:4px;top:3px;border:0;background:transparent;
+     font-size:15px;color:#777;padding:2px 6px;display:none;}
+  .qres{display:none;border:2px solid #000;background:#fff;margin:0 0 10px;
+     font-family:Roboto,Arial,Helvetica,sans-serif;}
+  .qres.on{display:block;}
+  .qh{background:#000;color:#fff;font-size:11px;padding:4px 9px;
+     display:flex;justify-content:space-between;gap:8px;}
+  .qg{background:#f1f3f4;color:#444;font-size:11px;font-weight:700;
+     padding:4px 9px;border-top:1px solid #dadce0;}
+  .qr{display:flex;align-items:center;gap:9px;padding:8px 9px;
+     border-top:1px solid #eee;cursor:pointer;min-height:44px;}
+  .qr:hover{background:#e8f0fe;}
+  .qr .dot{flex:0 0 auto;width:24px;height:24px;line-height:24px;
+     border-radius:12px;background:var(--tan-dk);color:#fff;font-size:11px;
+     font-weight:700;text-align:center;border:1px solid #000;}
+  .qr .qt{flex:1;min-width:0;font-size:13.5px;color:#202124;}
+  .qr .qd{display:block;font-size:11.5px;color:#5f6368;}
+  .qr .go{color:#1a73e8;font-weight:700;font-size:15px;}
+  .qr.past .qt{color:#777;}
+  .qnone{padding:10px 9px;font-size:13px;color:#555;}
+  .qchips{padding:8px 9px;display:flex;flex-wrap:wrap;gap:6px;}
+  .qchip,.qmore{border:1px solid #1a73e8;background:#fff;color:#1a73e8;
+     font-family:Roboto,Arial,sans-serif;font-size:12.5px;font-weight:600;
+     border-radius:999px;padding:7px 13px;cursor:pointer;}
+  .qmore{margin:8px 9px;}
+  .srcbox{font-family:Arial,sans-serif;font-size:9.5px;color:#444;}
+  .serwrap{display:inline-flex;align-items:center;gap:8px;}
+  @media (max-width:900px){
+    .serwrap{display:none;}
+    .rl.exp{width:100%;}
+    .strip{font-size:12px;gap:4px 14px;}
+    .strip .asof{margin-left:0;width:100%;}
+    .qwrap{flex:1 1 100%;max-width:none;}
+    #q{font-size:16px;}
+    .bar select,.bar button,.bar input[type=date]{font-size:13px;padding:6px 9px;}
+  }
+  #q::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+  .dcol .evl li{font-size:13px;}
+  .dcol .evl .tm{float:right;}
+  /* agenda holiday period: one sticky bar + border around its days */
+  .agenda{overflow:visible;}
+  .agenda .mo{position:static;}
+  .holgrp{border:2px solid #ef9f27;border-radius:8px;margin:6px 5px;}
+  .holgrp .ad:last-child{border-bottom:0;border-radius:0 0 6px 6px;}
+  .holhd{position:sticky;top:var(--agtop,0px);z-index:20;background:#fac775;
+     color:#412402;font-family:Roboto,Arial,sans-serif;padding:5px 10px;
+     border-radius:5px 5px 0 0;line-height:1.3;}
+  .dpb .holhd{top:0;}
+  .holhd b{display:block;font-size:12.5px;font-weight:800;}
+  .holhd span{display:block;font-size:11px;font-weight:600;}
+  .dpb{padding-top:0;}
+  .evl li{display:flow-root;}
 </style>
 </head>
 <body>
@@ -374,7 +485,7 @@
 
   <div class="mast">
     <h1>FY26 Master Recruit Training Schedule Matrix V2</h1>
-    <span class="ver">20260205</span>
+    <span class="ver">20260827</span>
     <span class="today" id="today"></span>
   </div>
 
@@ -391,7 +502,16 @@
     <label for="dt" style="margin-left:6px;">Date:</label>
     <input type="date" id="dt">
     <button id="btnNow">Today</button>
+    <span class="serwrap"><label style="margin-left:6px;">Series:</label>
+    <span class="serpair" id="serBar"></span></span>
+    <span class="qwrap">
+      <input type="search" id="q" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="Search events, e.g. final drill">
+      <button id="qx" aria-label="Clear search">&times;</button>
+    </span>
   </div>
+  <div class="qres" id="qres"></div>
+  <div class="strip" id="strip"></div>
 
   <div class="shell">
     <aside class="rail" id="rail"></aside>
@@ -433,13 +553,13 @@
 
   <div class="foot">
     <span>DISTRIBUTION: DoD COMMUNITY ONLY</span>
+    <span class="srcbox" id="srcbox"></span>
     <span class="box">Official version distributed by G-37</span>
   </div>
 </div>
 
 <script>
-const DATA =
-{"weeks":[["1",[{"id":"F3","items":["Forming","*Inoculations|T","Intro to Force Fitness Class","Running Mechanics Class","M-16/Interior Guard"],"tag":null,"bg":"form"},{"id":"T1","items":["Academic Classes","COD"],"tag":null,"tm":{"1":"1515-1630"}},{"id":"T2","items":["Physical Training","Academic Classes","COD"],"tag":null,"tm":{"0":"0500-0600","2":"0845-1100"}},{"id":"T3","items":["Physical Training","Academic Classes","COD"],"tag":null,"tm":{"0":"0500-0600","2":"0815-1000"}},{"id":"T4","items":["PT \u2013 Active Recovery","MCMAP","Academic Classes","COD","New Marine Mentorship"],"tag":null,"tm":{"0":"0445-0515","1":"0700-1030","3":"1400-1600","4":"1730-1800"}},{"id":"T5","items":["Physical Training","Academic Classes","COD"],"tag":"H/Cuts 1|O","tm":{"0":"0500-0630","2":"1400-1545","tag":"1045-1215"}},{"id":"S1","items":["Religious Services","Spiritual Fitness II","Rope Climb Class I","CVGDs"],"tag":null,"tm":{"0":"0645-1045","1":"1330-1400","2":"1430-1500","3":"1745-1845"}}]],["2",[{"id":"T6","items":["Physical Training","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0600","2":"1330-1615","3":"1745-1815","4":"0600-1530"}},{"id":"T7","items":["O-Course I (L)","Physical training (F)","MCMAP","PSP Testing","COD","*Dental|T"],"tag":null,"tm":{"0":"0500-0700","1":"0500-0700","2":"1330-1600","3":"0730-1030","4":"0915-1130","5":"0600-1530"}},{"id":"T8","items":["O-Course I (F)","Physical Training (L)","MCMAP","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0700","1":"0500-0600","2":"0900-1600","4":"1400-1600","5":"1730-1815","6":"0600-1530"}},{"id":"T9","items":["Physical Training","MCMAP","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0600","1":"0900-1030","3":"1415-1600","4":"0645-1800","5":"0600-1530"}},{"id":"T10","items":["PT - Active Recovery","MCMAP","COD","CVGDs","*Dental|T"],"tag":"H/Cuts 2|O","tm":{"0":"0445-0515","1":"1300-1400","2":"1430-1700","3":"0715-1000","4":"0600-1530","tag":"0730-0900"}},{"id":"T11","items":["6K Hike","Academic Classes","COD","CVGDs"],"tag":null,"tm":{"0":"0500-0645","2":"1315-1530","3":"1545-1645"}},{"id":"S2","items":["Religious Services","Rope Climb Class II","CVGDs"],"tag":null,"tm":{"0":"0700-1100","1":"1115-1145","2":"1315-1845"}}]],["3",[{"id":"T12","items":["Confidence Course I","MCMAP","COD","CVGDs"],"tag":null,"tm":{"0":"0630-0830","1":"0630-1200","2":"1345-1615","3":"1800-1830"}},{"id":"T13","items":["PT \u2013 Active Recovery","MCMAP","*NFCU Membership/DirDep|O","Academic Classes"],"tag":null,"tm":{"0":"0445-0515","1":"0700-1000","2":"1300-1500"}},{"id":"T14","items":["Physical Training","MCMAP","Iron Ducks Screener","COD"],"tag":null,"tm":{"0":"0500-0645","1":"0915-1345","2":"1100-1300","3":"1415-1600"}},{"id":"T15","items":["Physical Training","*MCX-1|O","MCMAP"],"tag":null,"tm":{"0":"0500-0615","1":"0845-1115","2":"1245-1645"}},{"id":"T16","items":["PT \u2013 Active Recovery","*MCMAP Qualification|Y","*TSP/BRS Brief|O","COD","Iron Duck Screener"],"tag":null,"tm":{"0":"0430-0500","1":"0645-0845","2":"1245-1445","3":"1500-1700","4":"1100-1300"}},{"id":"T17","items":["O-Course II","COD","MCMAP Retest","Academic Classes"],"tag":"H/Cuts 3|O","tm":{"0":"0500-0700","1":"0915-1145","tag":"1330-1530"}},{"id":"S3","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0700-1100","1":"1345-1845"}}]],["4",[{"id":"T18","items":["PT \u2013 Active Recovery","*Initial Drill|Y","*Combat Water Survival|Y"],"tag":null,"tm":{"0":"0415-0445","1":"0645-1045","2":"1230-1630"}},{"id":"T19","items":["PT \u2013 DE 2","*Individual Photos (L)|O","","Iron Ducks"],"tag":null,"tm":{"0":"0430-0500","1":"0645-1200","3":"0800-1100"}},{"id":"T20","items":["PT \u2013 Active Recovery","*Individual Photos (F)|O","MCMAP Retest","Iron Ducks"],"tag":"Name Tape Turn-in|G","tm":{"0":"0430-0500","1":"0645-1200","3":"1300-1630"}},{"id":"T21","items":["PT \u2013 Mock PFT","Academic Classes","COD","Iron Ducks"],"tag":null,"tm":{"0":"0500-0630","2":"0845-1000","3":"1300-1630"}},{"id":"T22","items":["PT \u2013 Active Recovery","*WASB+/WSI Qual|Y","Academic Classes","CVGDs","Iron Duck","*Dental|T"],"tag":null,"tm":{"0":"0415-0445","1":"0830-1030","3":"0900-1800","4":"0830-1030","5":"0600-1500"}},{"id":"T23","items":["8K Hike","Ser Co Inspection","*Museum Visit|O","COD"],"tag":null,"tm":{"0":"0500-0715","1":"0830-1130","2":"1315-1445","3":"1515-1630"}},{"id":"S4","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0715-1115","1":"1345-1445"}}],"MCWST"],["5",[{"id":"T24","items":["*Initial CFT (L)|Y","RSO"],"tag":"H/Cuts 4 (L)|O","bg":"bg2","tm":{"0":"0500-0700","1":"0630-1630","tag":"1300-1500"}},{"id":"T25","items":["*Initial CFT (F)|Y","*Inoculations - 2|T","RSO","*Dental|T"],"tag":"H/Cuts 4 (F)|O","bg":"bg2","tm":{"0":"0500-0700","1":"0800-1130","2":"0630-1630","tag":"1045-1215"}},{"id":"T26","items":["Physical Training (L)","*O2 Clothing (F)|G","RSO","*MCX-2 (L)|O","*Dental|T"],"tag":null,"bg":"bg2","tm":{"0":"0500-0615","1":"0630-1700","2":"0630-1630","3":"0900-1045","4":"0600-1530"}},{"id":"T27","items":["Physical Training (F)","*O2 Clothing (L)|G","RSO","*MCX-2 (F)|O","*Dental|T"],"tag":null,"bg":"bg2","tm":{"0":"0500-0615","1":"0630-1700","2":"0630-1630","3":"1145-1345","4":"0600-1530"}},{"id":"T28","items":["PT- ACTIVE Recovery","Confidence Course II","*Written Exam I|Y","COD","*Dental|T"],"tag":"Name Tape P/U|G","bg":"bg2","tm":{"0":"0430-0500","1":"0845-1045","2":"1300-1430","3":"1500-1645","4":"0600-1530"}},{"id":"T29","items":["Physical Training","Wrt Exam I Retest","Academic Classes","COD","Warfighting","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0500-0715","1":"0915-1045","3":"0815-1045","4":"1430-1600"}},{"id":"S5","items":["Religious Services","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0715-1115","1":"1545-1645"}}],"TEAM WEEK"],["6",[{"id":"T30","items":["*Initial PFT|Y","MCCMP Classes","Wr Exam I Retest"],"tag":null,"bg":"bg2","tm":{"0":"0500-0700","1":"0930-1645","2":"0500-0630"}},{"id":"T31","items":["MCCMP Classes","Hearing Conservation"],"tag":null,"bg":"bg2","tm":{"0":"0630-1545","1":"0630-0700"}},{"id":"T32","items":["PT - DE 3","MCCMP Classes","Spiritual Fitness III"],"tag":null,"bg":"bg2","tm":{"0":"0430-0515","1":"0700-1645"}},{"id":"T33","items":["MCCMP Classes"],"tag":"H/Cuts 5|O","bg":"bg2","tm":{"0":"0645-1400","tag":"1415-1700"}},{"id":"T34","items":["MCCMP Classes"],"tag":null,"bg":"bg2","tm":{"0":"0645-1545"}},{"id":"T35","items":["10k Hike","TCCC I","Co Cmdr Inspection","COD"],"tag":null,"bg":"bg2","tm":{"0":"0530-0830","1":"0930-1045","2":"1230-1530","3":"1530-1700"}},{"id":"S6","items":["Religious Services","TCCC Prac App 1"],"tag":null,"bg":"bg2","tm":{"0":"0730-1130","1":"1345-1445"}}],"MCCMP GRASS WEEK"],["7",[{"id":"T36","items":["PT \u2013 DE 4","Zero RCO","Table 1 Firing"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0615-1345","2":"1345-1645"}},{"id":"T37","items":["PT \u2013 DE 5","Table 1 Firing"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0615-1600"}},{"id":"T38","items":["PT \u2013 DE 6","Table 1 Firing","*Table 1 Pre-Qual|Y"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","2":"0615-1600"}},{"id":"T39","items":["*Table 1 Qualification|Y"],"tag":"O2 Delivery (F)|G","bg":"bg2","tm":{"0":"0615-1700"}},{"id":"T40","items":["PT \u2013 Active Recovery","Re-Qual","*H/Cuts 6|O"],"tag":"O2 Delivery (L)|G","bg":"bg2","tm":{"0":"0415-0445","1":"0615-1400","2":"1430-1715"}},{"id":"T41","items":["*Final CFT|Y","COD","TCCC II/III"],"tag":null,"bg":"bg2","tm":{"0":"0530-0830","1":"0915-1045","2":"1230-1600"}},{"id":"S7","items":["Religious Services","TCCC II/III PracApp"],"tag":null,"bg":"bg2","tm":{"0":"0745-1145","1":"1415-1615"}}],"MCCMP TABLE ONE"],["8",[{"id":"T42","items":["*O3 Clothing (L)|G","PT \u2013 Active Recovery (F)","Table 2 Classes (F)"],"tag":null,"bg":"bg2","tm":{"0":"0630-1645","1":"0415-0445","2":"0630-1615"}},{"id":"T43","items":["*O3 Clothing (F)|G","PT \u2013 Active Recovery (L)","Table 2 Classes (L)"],"tag":null,"bg":"bg2","tm":{"0":"0630-1645","1":"0415-0445","2":"0630-1645"}},{"id":"T44","items":["PT \u2013 DE 7 (F)","Table 2 Zeroing (L)","*MCX-3(F)|O"],"tag":"H/Cuts 7 (F)|O","bg":"bg2","tm":{"0":"0430-0500","1":"0745-1615","2":"1430-1600","tag":"1300-1430"}},{"id":"T45","items":["PT \u2013 DE 7 (L)","Table 2 Zeroing (F)","*MCX-3(L)|O"],"tag":"H/Cuts 7 (L)|O","bg":"bg2","tm":{"0":"0430-0500","1":"0745-1615","2":"1430-1600","tag":"1300-1430"}},{"id":"T46","items":["PT \u2013 DE 8","*Table 2 - Qualification|Y"],"tag":null,"bg":"bg2","tm":{"0":"1630-1700","1":"0615-1115"}},{"id":"T47","items":["PT \u2013 Active Recovery","*Final Drill|Y","TCCC IV/V"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0730-1130","2":"1315-1445"}},{"id":"S8","items":["Religious Services","TCCC IV PracApp","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0745-1145","1":"1415-1515"}}],"MCCMP TABLE TWO"],["9",[{"id":"T48","items":["Land Navigation Classes"],"tag":null,"tm":{"0":"0615-1615"}},{"id":"T49","items":["Day Land Navigation PE","Night Land Navigation PE"],"tag":null,"tm":{"0":"0600-0700","1":"1700-2100"}},{"id":"T50","items":["Field Skills Classes"],"tag":null,"tm":{"0":"0600-1745"}},{"id":"T51","items":["Field Skills","Culminating Event"],"tag":null,"tm":{"0":"1000-1100","1":"1100-1500"}},{"id":"T52","items":["Gas Chamber","Rappel / FAST Rope","Crux Screening"],"tag":null,"tm":{"0":"1200-1215","1":"0600-0630"}},{"id":"T53","items":["Endurance Course","Academic Classes"],"tag":null,"tm":{"0":"0530-0930"}},{"id":"S9","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0745-1145","1":"1415-1545"}}],"BASIC WARRIOR TRAINING"],["10",[{"id":"T54","items":["PT \u2013 Active Recovery","*Written Exam II|Y","*TCCC Exam|Y"],"tag":null,"tm":{"0":"0430-0500","1":"0700-0830","2":"1230-1630"}},{"id":"T55","items":["*Final PFT|Y","Wr Exam II Retest","ANAM Testing (F)","TCCC Exam Retest","Crucible Prep Order"],"tag":"H/Cuts 8|O","tm":{"0":"0500-0700","1":"1045-1145","2":"0930-1330","4":"0930-1200","tag":"1230-1400"}},{"id":"T56","items":["PT \u2013 Active Recovery","Wr Exam II Retest","TCCC Exam Retest","ANAM Testing","*Platoon Photo|O","Spiritual Fitness IV"],"tag":null,"tm":{"0":"0415-0445","1":"1545-1645","3":"0630-0830","4":"0900-1000","5":"1045-1145"}},{"id":"T57","items":[],"tag":null,"span":"CRUCIBLE","tm":{"span":"0200-2400"}},{"id":"T58","items":[],"tag":null,"span":"CRUCIBLE","tm":{"span":"0300-2230"}},{"id":"M1","items":["15K Hike","Emblem Ceremony","Warriors Breakfast","Promotion Ceremony","EMLS Survey"],"tag":null,"bg":"bg3","tm":{"0":"0300-0645","1":"0700-0730","2":"0830-1000","3":"0945-1115","4":"1345-1400"}},{"id":"S10","items":["Religious Services","Lost Honor Video"],"tag":null,"bg":"bg3","tm":{"0":"0800-1200","1":"1545-1645"}}],null],["11",[{"id":"M2","items":["PT \u2013 Active Recovery","*Final Travel|O","Foreign Language Prog","CVGDs","*O3 Delivery|G","*Dental|T"],"tag":"H/Cuts 9|O","bg":"bg3","tm":{"0":"0430-0500","1":"1230-1600","2":"1630-1700","5":"0500-1430","tag":"0700-0900"}},{"id":"M3","items":["PT \u2013 Active Recovery","Personal Effects","782 Gear Turn-in","*NFCU Final Out brief|O","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"1300-1600","2":"0630-1000","3":"1030-1115","4":"0600-1530"}},{"id":"M4","items":["Physical Training","*APE Testing|S","MOS Talks","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0500-0615","1":"0845-1045","2":"1400-1600","3":"0630-1430"}},{"id":"M5","items":["PT \u2013 DE 9","*Foreign Language Test|S","*Final Bill Pay|O","*ANAM Testing Makeup|S","*APE Testing|S","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0715-1315","2":"1215-1615","3":"0800-1130","5":"0600-1530"}},{"id":"M6","items":["*Battalion Cmdr Inspection|C","Squad Talks","*Foreign Language Test|S","New Marine Mentorship","MCMAP Sustainment","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0745-1045","1":"1500-1700","2":"0715-1315","3":"1730-1800","4":"1230-1430"}},{"id":"M7","items":["PT \u2013 DE 10","Field Meet","*Base Liberty|O","Academic Classes"],"tag":null,"bg":"bg3","tm":{"0":"0430-0500","1":"0645-1045","2":"1300-1630"}},{"id":"S11","items":["Religious Services","MCWP 6-10","","*Blood Drive|R"],"tag":null,"bg":"bg3","tm":{"0":"0815-1215","1":"1445-1545","3":"1400-1800"}}]],["12",[{"id":"M8","items":["PT \u2013 DE 11","Orders/SRB/ID Cards","RLS Brief","Weapons Turn-in"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0700-1100","2":"0700-1100","3":"1145-1630"}},{"id":"M9","items":["PT \u2013 Active Recovery","*MCCS Resources|O","*Bn SgtMaj Mentorship|O","*Share the Legacy|O","Fam Day/Grad Rehearsal"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0830-0930","2":"0730-0830","3":"1215-1315","4":"1330-1530"}},{"id":"M10","items":["Physical Training","*Molly Marine/Iron Mike|O","*Platoon Talks|O","*Graduation Rehearsal|O","*Evening Colors Ceremony|B"],"tag":"H/Cuts 10|O","bg":"bg3","tm":{"0":"0445-0515","1":"0845-0945","2":"1530-1700","3":"1315-1515","tag":"1015-1145"}},{"id":"M11","items":["Motivation Run","Family Day","Graduation Rehearsal","Continuing the Transition"],"tag":"O4 Delivery|G","bg":"bg3","tm":{"0":"0700-0830","1":"0930-1500","2":"1515-1645","3":"1730-1800"}},{"id":"M12","items":["GRADUATION"],"tag":null,"bg":"bg3","tm":{"0":"0615-0715"}},{"id":"OUT","items":["Outpost"],"tag":null,"bg":"bg3"},{"id":"OUT2","items":["Outpost"],"tag":null,"bg":"bg3"}]]],"forming":[null,null,null,null,null,{"id":"F1","items":["Pickup/Forming","Initial Strength Test"],"tag":null},{"id":"F2","items":["Forming","Spiritual Fitness I"],"tag":null}],"cos":[{"co":"M","name":"Mike","op":34,"ship":"2025-10-14","pickup":"2025-10-17","td1":"2025-10-21","grad":"2026-01-09","soi":"2026-01-20"},{"co":"H","name":"Hotel","op":41,"ship":"2025-10-28","pickup":"2025-10-31","td1":"2025-11-04","grad":"2026-01-23","soi":"2026-02-03"},{"co":"N","name":"November","op":34,"ship":"2025-11-04","pickup":"2025-11-07","td1":"2025-11-11","grad":"2026-01-30","soi":"2026-02-10"},{"co":"A","name":"Alpha","op":41,"ship":"2025-11-18","pickup":"2025-11-21","td1":"2025-11-25","grad":"2026-02-13","soi":"2026-02-24"},{"co":"E","name":"Echo","op":56,"ship":"2025-12-09","pickup":"2025-12-13","td1":"2025-12-16","grad":"2026-03-06","soi":"2026-03-07"},{"co":"I","name":"India","op":77,"ship":"2026-01-06","pickup":"2026-01-10","td1":"2026-01-13","grad":"2026-04-03","soi":"2026-04-14"},{"co":"B","name":"Bravo","op":76,"ship":"2026-01-13","pickup":"2026-01-16","td1":"2026-01-20","grad":"2026-04-10","soi":"2026-04-21"},{"co":"F","name":"Fox","op":83,"ship":"2026-01-27","pickup":"2026-01-30","td1":"2026-02-03","grad":"2026-04-24","soi":"2026-05-05"},{"co":"K","name":"Kilo","op":83,"ship":"2026-02-03","pickup":"2026-02-06","td1":"2026-02-10","grad":"2026-05-01","soi":"2026-05-12"},{"co":"C","name":"Charlie","op":90,"ship":"2026-02-17","pickup":"2026-02-20","td1":"2026-02-24","grad":"2026-05-15","soi":"2026-05-26"},{"co":"G","name":"Golf","op":92,"ship":"2026-02-24","pickup":"2026-02-27","td1":"2026-03-03","grad":"2026-05-22","soi":"2026-06-02"},{"co":"L","name":"Lima","op":97,"ship":"2026-03-10","pickup":"2026-03-13","td1":"2026-03-17","grad":"2026-06-05","soi":"2026-06-16"},{"co":"D","name":"Delta","op":88,"ship":"2026-03-17","pickup":"2026-03-20","td1":"2026-03-24","grad":"2026-06-12","soi":"2026-06-23"},{"co":"M","name":"Mike","op":77,"ship":"2026-03-24","pickup":"2026-03-28","td1":"2026-03-31","grad":"2026-06-18","soi":"2026-06-30"},{"co":"H","name":"Hotel","op":83,"ship":"2026-04-14","pickup":"2026-04-17","td1":"2026-04-21","grad":"2026-07-09","soi":"2026-07-21"},{"co":"N","name":"November","op":83,"ship":"2026-04-21","pickup":"2026-04-24","td1":"2026-04-28","grad":"2026-07-17","soi":"2026-07-28"},{"co":"A","name":"Alpha","op":76,"ship":"2026-04-28","pickup":"2026-05-01","td1":"2026-05-05","grad":"2026-07-24","soi":"2026-08-04"},{"co":"E","name":"Echo","op":69,"ship":"2026-05-05","pickup":"2026-05-08","td1":"2026-05-12","grad":"2026-07-31","soi":"2026-08-11"},{"co":"I","name":"India","op":63,"ship":"2026-05-12","pickup":"2026-05-16","td1":"2026-05-19","grad":"2026-08-07","soi":"2026-08-18"},{"co":"B","name":"Bravo","op":42,"ship":"2026-05-19","pickup":"2026-05-23","td1":"2026-05-26","grad":"2026-08-14","soi":"2026-08-25"},{"co":"F","name":"Fox","op":35,"ship":"2026-05-26","pickup":"2026-05-30","td1":"2026-06-02","grad":"2026-08-21","soi":"2026-09-01"},{"co":"K","name":"Kilo","op":35,"ship":"2026-06-02","pickup":"2026-06-06","td1":"2026-06-09","grad":"2026-08-28","soi":"2026-09-08"},{"co":"C","name":"Charlie","op":28,"ship":"2026-06-09","pickup":"2026-06-13","td1":"2026-06-16","grad":"2026-09-04","soi":"2026-09-15"},{"co":"G","name":"Golf","op":28,"ship":"2026-06-16","pickup":"2026-06-20","td1":"2026-06-23","grad":"2026-09-11","soi":"2026-09-22"},{"co":"L","name":"Lima","op":21,"ship":"2026-06-23","pickup":"2026-06-27","td1":"2026-06-30","grad":"2026-09-18","soi":"2026-09-29"},{"co":"D","name":"Delta","op":28,"ship":"2026-07-07","pickup":"2026-07-11","td1":"2026-07-14","grad":"2026-10-02","soi":"2026-10-13"},{"co":"M","name":"Mike","op":29,"ship":"2026-07-14","pickup":"2026-07-18","td1":"2026-07-21","grad":"2026-10-09","soi":"2026-10-20"},{"co":"H","name":"Hotel","op":22,"ship":"2026-07-21","pickup":"2026-07-25","td1":"2026-07-28","grad":"2026-10-16","soi":"2026-10-27"},{"co":"N","name":"November","op":14,"ship":"2026-07-28","pickup":"2026-08-01","td1":"2026-08-04","grad":"2026-10-23","soi":"2026-11-03"},{"co":"A","name":"Alpha","op":14,"ship":"2026-08-04","pickup":"2026-08-08","td1":"2026-08-11","grad":"2026-10-30","soi":"2026-11-10"},{"co":"E","name":"Echo","op":14,"ship":"2026-08-11","pickup":"2026-08-15","td1":"2026-08-18","grad":"2026-11-06","soi":"2026-11-17"},{"co":"I","name":"India","op":14,"ship":"2026-08-18","pickup":"2026-08-22","td1":"2026-08-25","grad":"2026-11-13","soi":"2026-11-24"},{"co":"B","name":"Bravo","op":14,"ship":"2026-08-25","pickup":"2026-08-29","td1":"2026-09-01","grad":"2026-11-20","soi":"2026-12-01"},{"co":"F","name":"Fox","op":14,"ship":"2026-09-01","pickup":"2026-09-05","td1":"2026-09-08","grad":"2026-11-25","soi":"2026-12-08"},{"co":"K","name":"Kilo","op":14,"ship":"2026-09-08","pickup":"2026-09-12","td1":"2026-09-15","grad":"2026-12-04","soi":"2027-01-12"},{"co":"C","name":"Charlie","op":14,"ship":"2026-09-15","pickup":"2026-09-19","td1":"2026-09-22","grad":"2026-12-11","soi":"2027-01-12"},{"co":"G","name":"Golf","op":34,"ship":"2026-10-13","pickup":"2026-10-16","td1":"2026-10-20","grad":"2027-01-08","soi":"2027-01-19"},{"co":"L","name":"Lima","op":41,"ship":"2026-10-27","pickup":"2026-10-30","td1":"2026-11-03","grad":"2027-01-22","soi":"2027-02-02"},{"co":"D","name":"Delta","op":34,"ship":"2026-11-03","pickup":"2026-11-06","td1":"2026-11-10","grad":"2027-01-29","soi":"2027-02-09"},{"co":"M","name":"Mike","op":41,"ship":"2026-11-17","pickup":"2026-11-20","td1":"2026-11-24","grad":"2027-02-12","soi":"2027-02-23"},{"co":"H","name":"Hotel","op":48,"ship":"2026-12-01","pickup":"2026-12-04","td1":"2026-12-08","grad":"2027-02-26","soi":"2027-03-09"},{"co":"N","name":"November","op":69,"ship":"2026-12-08","pickup":"2026-12-11","td1":"2026-12-15","grad":"2027-03-05","soi":"2027-03-16"}]}
+const DATA = {"weeks":[["1",[{"id":"F3","items":["Forming","*Inoculations|T","Intro to Force Fitness Class","Running Mechanics Class","M-16/Interior Guard"],"tag":null,"bg":"form"},{"id":"T1","items":["Academic Classes","COD"],"tag":null,"tm":{"1":"1515-1630"}},{"id":"T2","items":["Physical Training","Academic Classes","COD"],"tag":null,"tm":{"0":"0500-0600","2":"0845-1100"}},{"id":"T3","items":["Physical Training","Academic Classes","COD"],"tag":null,"tm":{"0":"0500-0600","2":"0815-1000"}},{"id":"T4","items":["PT – Active Recovery","MCMAP","Academic Classes","COD","New Marine Mentorship"],"tag":null,"tm":{"0":"0445-0515","1":"0700-1030","3":"1400-1600","4":"1730-1800"}},{"id":"T5","items":["Physical Training","Academic Classes","COD"],"tag":"H/Cuts 1|O","tm":{"0":"0500-0630","2":"1400-1545","tag":"1045-1215"},"tf":{"0":"0500-0630","2":"1345-1530","tag":"0845-1015"}},{"id":"S1","items":["Religious Services","Spiritual Fitness II","Rope Climb Class I","CVGDs"],"tag":null,"tm":{"0":"0645-1045","1":"1330-1400","2":"1430-1500","3":"1745-1845"}}]],["2",[{"id":"T6","items":["Physical Training","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0600","2":"1330-1615","3":"1745-1815","4":"0600-1530"}},{"id":"T7","items":["O-Course I (L)","Physical training (F)","MCMAP","PSP Testing","COD","*Dental|T"],"tag":null,"tm":{"0":"0500-0700","1":"0500-0700","2":"1330-1600","3":"0730-1030","4":"0915-1130","5":"0600-1530"},"tf":{"0":"0500-0700","1":"0500-0700","2":"1330-1600","3":"0730-1030","4":"0830-1045","5":"0600-1530"}},{"id":"T8","items":["O-Course I (F)","Physical Training (L)","MCMAP","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0700","1":"0500-0600","2":"0900-1100","4":"1400-1600","5":"1730-1800","6":"0600-1530"},"tf":{"0":"0500-0700","1":"0500-0600","2":"1400-1600","4":"0845-1045","5":"1745-1815","6":"0600-1530"}},{"id":"T9","items":["Physical Training","MCMAP","Academic Classes","COD","CVGDs","*Dental|T"],"tag":null,"tm":{"0":"0500-0600","1":"0900-1030","3":"1415-1600","4":"0645-1800","5":"0600-1530"}},{"id":"T10","items":["PT - Active Recovery","MCMAP","COD","CVGDs","*Dental|T"],"tag":"H/Cuts 2|O","tm":{"0":"0445-0515","1":"1300-1400","2":"1430-1700","3":"0930-1000","4":"0600-1530","tag":"0730-0900"},"tf":{"0":"0445-0515","1":"1300-1400","2":"1430-1700","3":"0715-0745","4":"0600-1530","tag":"0930-1100"}},{"id":"T11","items":["6K Hike","Academic Classes","COD","CVGDs"],"tag":null,"tm":{"0":"0500-0645","2":"1315-1530","3":"1545-1645"}},{"id":"S2","items":["Religious Services","Rope Climb Class II","CVGDs"],"tag":null,"tm":{"0":"0700-1100","1":"1115-1145","2":"1315-1845"}}]],["3",[{"id":"T12","items":["Confidence Course I","MCMAP","COD","CVGDs"],"tag":null,"tm":{"0":"0630-0830","1":"0845-1200","2":"1345-1615","3":"1800-1830"},"tf":{"0":"1000-1200","1":"0630-0945","2":"1345-1615","3":"1800-1830"}},{"id":"T13","items":["PT – Active Recovery","MCMAP","*NFCU Membership/DirDep|O","Academic Classes"],"tag":null,"tm":{"0":"0445-0515","1":"0700-1000","2":"1300-1500"}},{"id":"T14","items":["Physical Training","MCMAP","Iron Ducks Screener","COD"],"tag":null,"tm":{"0":"0500-0645","1":"0915-1345","2":"1100-1300","3":"1415-1600"}},{"id":"T15","items":["Physical Training","*MCX-1|O","MCMAP"],"tag":null,"tm":{"0":"0500-0615","1":"0845-1115","2":"1245-1645"}},{"id":"T16","items":["PT – Active Recovery","*MCMAP Qualification|Y","*TSP/BRS Brief|O","COD","Iron Duck Screener"],"tag":null,"tm":{"0":"0430-0500","1":"0645-0845","2":"1245-1445","3":"1500-1700","4":"1100-1300"}},{"id":"T17","items":["O-Course II","COD","MCMAP Retest","Academic Classes"],"tag":"H/Cuts 3|O","tm":{"0":"0500-0700","1":"0915-1145","tag":"1330-1530"},"tf":{"0":"0500-0700","1":"0915-1145","tag":"1445-1645"}},{"id":"S3","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0700-1100","1":"1345-1845"}}]],["4",[{"id":"T18","items":["PT – Active Recovery","*Initial Drill|Y","*Combat Water Survival|Y"],"tag":null,"tm":{"0":"0415-0445","1":"0645-1045","2":"1230-1630"}},{"id":"T19","items":["PT – DE 2","*Individual Photos (L)|O","","Iron Ducks"],"tag":null,"tm":{"0":"0430-0500","1":"0645-1200","3":"0800-1100"}},{"id":"T20","items":["PT – Active Recovery","*Individual Photos (F)|O","MCMAP Retest","Iron Ducks"],"tag":"Name Tape Turn-in|G","tm":{"0":"0430-0500","1":"0645-1200","3":"1300-1630"}},{"id":"T21","items":["PT – Mock PFT","Academic Classes","COD","Iron Ducks"],"tag":null,"tm":{"0":"0500-0630","2":"0845-1000","3":"1300-1630"},"tf":{"0":"0500-0630","2":"1030-1145","3":"1300-1630"}},{"id":"T22","items":["PT – Active Recovery","*WASB+/WSI Qual|Y","Academic Classes","CVGDs","Iron Duck","*Dental|T"],"tag":null,"tm":{"0":"0415-0445","1":"0830-1030","3":"1730-1800","4":"0830-1030","5":"0600-1500"},"tf":{"0":"0415-0445","1":"1300-1630","3":"0900-0930","4":"1300-1630","5":"0600-1500"}},{"id":"T23","items":["8K Hike","Ser Co Inspection","*Museum Visit|O","COD"],"tag":null,"tm":{"0":"0500-0715","1":"0830-1130","2":"1315-1445","3":"1515-1630"},"tf":{"0":"0500-0715","1":"0830-1130","2":"1445-1615","3":"1300-1415"}},{"id":"S4","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0715-1115","1":"1345-1445"}}],"MCWST"],["5",[{"id":"T24","items":["*Initial CFT (L)|Y","RSO"],"tag":"H/Cuts 4 (L)|O","bg":"bg2","tm":{"0":"0500-0700","1":"0630-1630","tag":"1300-1500"}},{"id":"T25","items":["*Initial CFT (F)|Y","*Inoculations - 2|T","RSO","*Dental|T"],"tag":"H/Cuts 4 (F)|O","bg":"bg2","tm":{"0":"0500-0700","1":"0800-1130","2":"0630-1630","tag":"1045-1215"},"tf":{"0":"0500-0700","1":"1230-1600","2":"0630-1630","tag":"1045-1215"}},{"id":"T26","items":["Physical Training (L)","*O2 Clothing (F)|G","RSO","*MCX-2 (L)|O","*Dental|T"],"tag":null,"bg":"bg2","tm":{"0":"0500-0615","1":"0630-1700","2":"0630-1630","3":"0900-1045","4":"0600-1530"}},{"id":"T27","items":["Physical Training (F)","*O2 Clothing (L)|G","RSO","*MCX-2 (F)|O","*Dental|T"],"tag":null,"bg":"bg2","tm":{"0":"0500-0615","1":"0630-1700","2":"0630-1630","3":"1145-1345","4":"0600-1530"}},{"id":"T28","items":["PT- ACTIVE Recovery","Confidence Course II","*Written Exam I|Y","COD","*Dental|T"],"tag":"Name Tape P/U|G","bg":"bg2","tm":{"0":"0430-0500","1":"0845-1045","2":"1300-1430","3":"1500-1645","4":"0600-1530"},"tf":{"0":"0430-0500","1":"0645-0845","2":"1300-1430","3":"1500-1645","4":"0600-1530"}},{"id":"T29","items":["Physical Training","Wrt Exam I Retest","Academic Classes","COD","Warfighting","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0500-0715","1":"0915-1045","3":"0815-1045","4":"1430-1600"}},{"id":"S5","items":["Religious Services","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0715-1115","1":"1545-1645"}}],"TEAM WEEK"],["6",[{"id":"T30","items":["*Initial PFT|Y","MCCMP Classes","Wr Exam I Retest"],"tag":null,"bg":"bg2","tm":{"0":"0500-0700","1":"0930-1645","2":"0500-0630"}},{"id":"T31","items":["MCCMP Classes","Hearing Conservation"],"tag":null,"bg":"bg2","tm":{"0":"0630-1545","1":"0630-0700"}},{"id":"T32","items":["PT - DE 3","MCCMP Classes","Spiritual Fitness III"],"tag":null,"bg":"bg2","tm":{"0":"0430-0515","1":"0700-1645"}},{"id":"T33","items":["MCCMP Classes"],"tag":"H/Cuts 5|O","bg":"bg2","tm":{"0":"0645-1400","tag":"1415-1700"}},{"id":"T34","items":["MCCMP Classes"],"tag":null,"bg":"bg2","tm":{"0":"0645-1545"}},{"id":"T35","items":["10k Hike","TCCC I","Co Cmdr Inspection","COD"],"tag":null,"bg":"bg2","tm":{"0":"0530-0830","1":"0930-1045","2":"1230-1530","3":"1530-1700"}},{"id":"S6","items":["Religious Services","TCCC Prac App 1"],"tag":null,"bg":"bg2","tm":{"0":"0730-1130","1":"1345-1445"}}],"MCCMP GRASS WEEK"],["7",[{"id":"T36","items":["PT – DE 4","Zero RCO","Table 1 Firing"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0615-1345","2":"1345-1645"}},{"id":"T37","items":["PT – DE 5","Table 1 Firing"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0615-1600"}},{"id":"T38","items":["PT – DE 6","Table 1 Firing","*Table 1 Pre-Qual|Y"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","2":"0615-1600"}},{"id":"T39","items":["*Table 1 Qualification|Y"],"tag":"O2 Delivery (F)|G","bg":"bg2","tm":{"0":"0615-1700"}},{"id":"T40","items":["PT – Active Recovery","Re-Qual","*H/Cuts 6|O"],"tag":"O2 Delivery (L)|G","bg":"bg2","tm":{"0":"0415-0445","1":"0615-1400","2":"1430-1715"}},{"id":"T41","items":["*Final CFT|Y","COD","TCCC II/III"],"tag":null,"bg":"bg2","tm":{"0":"0530-0830","1":"0915-1045","2":"1230-1600"}},{"id":"S7","items":["Religious Services","TCCC II/III PracApp"],"tag":null,"bg":"bg2","tm":{"0":"0745-1145","1":"1415-1615"}}],"MCCMP TABLE ONE"],["8",[{"id":"T42","items":["*O3 Clothing (L)|G","PT – Active Recovery (F)","Table 2 Classes (F)"],"tag":null,"bg":"bg2","tm":{"0":"0630-1645","1":"0415-0445","2":"0630-1615"}},{"id":"T43","items":["*O3 Clothing (F)|G","PT – Active Recovery (L)","Table 2 Classes (L)"],"tag":null,"bg":"bg2","tm":{"0":"0630-1645","1":"0415-0445","2":"0630-1645"}},{"id":"T44","items":["PT – DE 7 (L)","Table 2 Zeroing (F)","*MCX-3(L)|O"],"tag":"H/Cuts 7 (L)|O","bg":"bg2","tm":{"0":"0430-0500","1":"0745-1615","2":"1430-1600","tag":"1300-1430"}},{"id":"T45","items":["PT – DE 7 (F)","Table 2 Zeroing (L)","*MCX-3(F)|O"],"tag":"H/Cuts 7 (F)|O","bg":"bg2","tm":{"0":"0430-0500","1":"0745-1615","2":"1430-1600","tag":"1300-1430"}},{"id":"T46","items":["PT – DE 8","*Table 2 - Qualification|Y"],"tag":null,"bg":"bg2","tm":{"0":"1630-1700","1":"0615-1115"},"tf":{"0":"0415-0445","1":"1100-1600"}},{"id":"T47","items":["PT – Active Recovery","*Final Drill|Y","TCCC IV/V"],"tag":null,"bg":"bg2","tm":{"0":"0415-0445","1":"0730-1130","2":"1315-1445"}},{"id":"S8","items":["Religious Services","TCCC IV PracApp","CVGDs"],"tag":null,"bg":"bg2","tm":{"0":"0745-1145","1":"1415-1515"}}],"MCCMP TABLE TWO"],["9",[{"id":"T48","items":["Land Navigation Classes"],"tag":null,"tm":{"0":"0615-1615"}},{"id":"T49","items":["Day Land Navigation PE","Night Land Navigation PE"],"tag":null,"tm":{"0":"0600-0700","1":"1700-2100"}},{"id":"T50","items":["Field Skills Classes"],"tag":null,"tm":{"0":"0600-1745"}},{"id":"T51","items":["Field Skills","Culminating Event"],"tag":null,"tm":{"0":"1000-1100","1":"1100-1500"}},{"id":"T52","items":["Gas Chamber","Rappel / FAST Rope","Crux Screening"],"tag":null,"tm":{"0":"1445-1645","1":"0630-1200"},"tf":{"0":"0830-1030","1":"1115-1645"}},{"id":"T53","items":["Endurance Course","Academic Classes"],"tag":null,"tm":{"0":"0530-0930"}},{"id":"S9","items":["Religious Services","CVGDs"],"tag":null,"tm":{"0":"0745-1145","1":"1415-1545"}}],"BASIC WARRIOR TRAINING"],["10",[{"id":"T54","items":["PT – Active Recovery","*Written Exam II|Y","*TCCC Exam|Y"],"tag":null,"tm":{"0":"0430-0500","1":"0700-0830","2":"1230-1630"}},{"id":"T55","items":["*Final PFT|Y","Wr Exam II Retest","ANAM Testing (F)","TCCC Exam Retest","Crucible Prep Order"],"tag":"H/Cuts 8|O","tm":{"0":"0500-0700","1":"1045-1145","2":"0930-1330","4":"0930-1200","tag":"1230-1400"},"tf":{"0":"0500-0700","1":"1045-1145","2":"0930-1330","tag":"1400-1530"}},{"id":"T56","items":["PT – Active Recovery","Wr Exam II Retest","TCCC Exam Retest","ANAM Testing","*Platoon Photo|O","Spiritual Fitness IV"],"tag":null,"tm":{"0":"0415-0445","1":"1545-1645","3":"0630-0830","4":"0900-1000","5":"1045-1145"},"tf":{"0":"0415-0445","1":"1545-1645","4":"0800-0900","5":"1045-1145","3":"1315-1630"}},{"id":"T57","items":[],"tag":null,"span":"CRUCIBLE","tm":{"span":"0200-2400"}},{"id":"T58","items":[],"tag":null,"span":"CRUCIBLE","tm":{"span":"0300-2230"}},{"id":"M1","items":["15K Hike","Emblem Ceremony","Warriors Breakfast","Promotion Ceremony","EMLS Survey"],"tag":null,"bg":"bg3","tm":{"0":"0300-0645","1":"0700-0730","2":"0830-1000","3":"0945-1115","4":"1345-1400"}},{"id":"S10","items":["Religious Services","Lost Honor Video"],"tag":null,"bg":"bg3","tm":{"0":"0800-1200","1":"1545-1645"}}],null],["11",[{"id":"M2","items":["PT – Active Recovery","*Final Travel|O","Foreign Language Prog","CVGDs","*O3 Delivery|G","*Dental|T"],"tag":"H/Cuts 9|O","bg":"bg3","tm":{"0":"0430-0500","1":"1230-1600","2":"1630-1700","5":"0500-1430","tag":"0700-0900"},"tf":{"0":"0430-0500","1":"1230-1600","2":"1630-1700","5":"0500-1430","tag":"1015-1145"}},{"id":"M3","items":["PT – Active Recovery","Personal Effects","782 Gear Turn-in","*NFCU Final Out brief|O","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"1300-1600","2":"0630-1000","3":"1030-1115","4":"0600-1530"},"tf":{"0":"0415-0445","1":"0730-1000","2":"1300-1600","3":"1030-1115","4":"0600-1530"}},{"id":"M4","items":["Physical Training","*APE Testing|S","MOS Talks","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0500-0615","1":"0845-1045","2":"1400-1600","3":"0630-1430"}},{"id":"M5","items":["PT – DE 9","*Foreign Language Test|S","*Final Bill Pay|O","*ANAM Testing Makeup|S","*APE Testing|S","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0715-1315","2":"1215-1615","3":"0800-1130","5":"0600-1530"},"tf":{"0":"0415-0445","1":"0715-1315","2":"0630-1030","3":"1230-1430","5":"0600-1530"}},{"id":"M6","items":["*Battalion Cmdr Inspection|C","Squad Talks","*Foreign Language Test|S","New Marine Mentorship","MCMAP Sustainment","*Dental|T"],"tag":null,"bg":"bg3","tm":{"0":"0745-1045","1":"1500-1700","2":"0715-1315","3":"1730-1800","4":"1230-1430"}},{"id":"M7","items":["PT – DE 10","Field Meet","*Base Liberty|O","Academic Classes"],"tag":null,"bg":"bg3","tm":{"0":"0430-0500","1":"0645-1045","2":"1300-1630"}},{"id":"S11","items":["Religious Services","MCWP 6-10","","*Blood Drive|R"],"tag":null,"bg":"bg3","tm":{"0":"0815-1215","1":"1445-1545","3":"1400-1800"}}]],["12",[{"id":"M8","items":["PT – DE 11","Orders/SRB/ID Cards","RLS Brief","Weapons Turn-in"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0700-1100","2":"0700-1100","3":"1145-1630"},"tf":{"0":"0415-0445","1":"1145-1600","2":"1145-1600","3":"0700-1100"}},{"id":"M9","items":["PT – Active Recovery","*MCCS Resources|O","*Bn SgtMaj Mentorship|O","*Share the Legacy|O","Fam Day/Grad Rehearsal"],"tag":null,"bg":"bg3","tm":{"0":"0415-0445","1":"0830-0930","2":"0730-0830","3":"1215-1315","4":"1330-1530"}},{"id":"M10","items":["Physical Training","*Molly Marine/Iron Mike|O","*Platoon Talks|O","*Graduation Rehearsal|O","*Evening Colors Ceremony|B"],"tag":"H/Cuts 10|O","bg":"bg3","tm":{"0":"0445-0515","1":"0845-0945","2":"1530-1700","3":"1315-1515","tag":"1015-1145"},"tf":{"0":"0445-0515","1":"0845-0945","2":"1530-1700","3":"1315-1515","tag":"1130-1300"}},{"id":"M11","items":["Motivation Run","Family Day","Graduation Rehearsal","Continuing the Transition"],"tag":"O4 Delivery|G","bg":"bg3","tm":{"0":"0700-0830","1":"0930-1500","2":"1515-1645","3":"1730-1800"}},{"id":"M12","items":["GRADUATION"],"tag":null,"bg":"bg3","tm":{"0":"0615-0715"}},{"id":"OUT","items":["Outpost"],"tag":null,"bg":"bg3"},{"id":"OUT2","items":["Outpost"],"tag":null,"bg":"bg3"}]]],"forming":[null,null,null,null,null,{"id":"F1","items":["Pickup/Forming","Initial Strength Test"],"tag":null},{"id":"F2","items":["Forming","Spiritual Fitness I"],"tag":null}],"cos":[{"co":"M","name":"Mike","op":34,"ship":"2025-10-14","pickup":"2025-10-17","td1":"2025-10-21","ph":{"grass":["2025-11-24","2025-11-28"],"t1":["2025-12-01","2025-12-04"],"t2":["2025-12-08","2025-12-10"],"bwt":["2025-12-15","2025-12-18"],"rap":"2025-12-19","crux":["2025-12-21","2025-12-23"]},"grad":"2026-01-09","soi":"2026-01-20","hol":["2025-12-21","2025-12-22","2025-12-23"],"src":"26"},{"co":"H","name":"Hotel","op":41,"ship":"2025-10-28","pickup":"2025-10-31","td1":"2025-11-04","ph":{"grass":["2025-12-08","2025-12-12"],"t1":["2025-12-15","2025-12-18"],"t2":["2025-12-20","2025-12-23"],"bwt":["2025-12-28","2025-12-30"],"rap":"2025-12-31","crux":["2026-01-08","2026-01-10"]},"grad":"2026-01-23","soi":"2026-02-03","hol":["2025-12-20","2025-12-21","2025-12-22","2025-12-23","2025-12-28","2025-12-29","2025-12-30","2025-12-31"],"src":"26"},{"co":"N","name":"November","op":34,"ship":"2025-11-04","pickup":"2025-11-07","td1":"2025-11-11","ph":{"grass":["2025-12-15","2025-12-19"],"t1":["2025-12-20","2025-12-22"],"t2":["2025-12-28","2025-12-31"],"bwt":["2026-01-05","2026-01-08"],"rap":"2026-01-09","crux":["2026-01-14","2026-01-16"]},"grad":"2026-01-30","soi":"2026-02-10","hol":["2025-12-20","2025-12-21","2025-12-22","2025-12-28","2025-12-29","2025-12-30","2025-12-31","2026-01-14","2026-01-15","2026-01-16"],"src":"26"},{"co":"A","name":"Alpha","op":41,"ship":"2025-11-18","pickup":"2025-11-21","td1":"2025-11-25","ph":{"grass":["2025-12-28","2025-12-31"],"t1":["2026-01-05","2026-01-08"],"t2":["2026-01-12","2026-01-15"],"bwt":["2026-01-20","2026-01-22"],"rap":"2026-01-23","crux":["2026-01-29","2026-01-31"]},"grad":"2026-02-13","soi":"2026-02-24","hol":["2025-12-28","2025-12-29","2025-12-30","2025-12-31","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-20","2026-01-21","2026-01-22"],"src":"26"},{"co":"E","name":"Echo","op":56,"ship":"2025-12-09","pickup":"2025-12-13","td1":"2025-12-16","ph":{"grass":["2026-01-20","2026-01-23"],"t1":["2026-01-26","2026-01-29"],"t2":["2026-02-02","2026-02-04"],"bwt":["2026-02-09","2026-02-12"],"rap":"2026-02-13","crux":["2026-02-19","2026-02-21"]},"grad":"2026-03-06","soi":"2026-03-07","hol":["2026-01-20","2026-01-21","2026-01-22","2026-01-23"],"src":"26"},{"co":"I","name":"India","op":77,"ship":"2026-01-06","pickup":"2026-01-10","td1":"2026-01-13","ph":{"grass":["2026-02-17","2026-02-20"],"t1":["2026-02-23","2026-02-26"],"t2":["2026-03-02","2026-03-04"],"bwt":["2026-03-09","2026-03-12"],"rap":"2026-03-13","crux":["2026-03-19","2026-03-21"]},"grad":"2026-04-03","soi":"2026-04-14","hol":["2026-02-17","2026-02-18","2026-02-19","2026-02-20"],"src":"26"},{"co":"B","name":"Bravo","op":76,"ship":"2026-01-13","pickup":"2026-01-16","td1":"2026-01-20","ph":{"grass":["2026-02-23","2026-02-27"],"t1":["2026-03-02","2026-03-05"],"t2":["2026-03-09","2026-03-11"],"bwt":["2026-03-16","2026-03-19"],"rap":"2026-03-20","crux":["2026-03-26","2026-03-28"]},"grad":"2026-04-10","soi":"2026-04-21","hol":[],"src":"26"},{"co":"F","name":"Fox","op":83,"ship":"2026-01-27","pickup":"2026-01-30","td1":"2026-02-03","ph":{"grass":["2026-03-09","2026-03-13"],"t1":["2026-03-16","2026-03-19"],"t2":["2026-03-23","2026-03-25"],"bwt":["2026-03-30","2026-04-02"],"rap":"2026-04-03","crux":["2026-04-09","2026-04-11"]},"grad":"2026-04-24","soi":"2026-05-05","hol":[],"src":"26"},{"co":"K","name":"Kilo","op":83,"ship":"2026-02-03","pickup":"2026-02-06","td1":"2026-02-10","ph":{"grass":["2026-03-16","2026-03-20"],"t1":["2026-03-23","2026-03-26"],"t2":["2026-03-30","2026-04-01"],"bwt":["2026-04-06","2026-04-09"],"rap":"2026-04-10","crux":["2026-04-16","2026-04-18"]},"grad":"2026-05-01","soi":"2026-05-12","hol":[],"src":"26"},{"co":"C","name":"Charlie","op":90,"ship":"2026-02-17","pickup":"2026-02-20","td1":"2026-02-24","ph":{"grass":["2026-03-30","2026-04-03"],"t1":["2026-04-06","2026-04-09"],"t2":["2026-04-13","2026-04-15"],"bwt":["2026-04-20","2026-04-23"],"rap":"2026-04-24","crux":["2026-04-30","2026-05-02"]},"grad":"2026-05-15","soi":"2026-05-26","hol":[],"src":"26"},{"co":"G","name":"Golf","op":92,"ship":"2026-02-24","pickup":"2026-02-27","td1":"2026-03-03","ph":{"grass":["2026-04-06","2026-04-10"],"t1":["2026-04-13","2026-04-16"],"t2":["2026-04-20","2026-04-22"],"bwt":["2026-04-27","2026-04-30"],"rap":"2026-05-01","crux":["2026-05-07","2026-05-09"]},"grad":"2026-05-22","soi":"2026-06-02","hol":[],"src":"26"},{"co":"L","name":"Lima","op":97,"ship":"2026-03-10","pickup":"2026-03-13","td1":"2026-03-17","ph":{"grass":["2026-04-20","2026-04-24"],"t1":["2026-04-27","2026-04-30"],"t2":["2026-05-04","2026-05-06"],"bwt":["2026-05-11","2026-05-14"],"rap":"2026-05-15","crux":["2026-05-21","2026-05-23"]},"grad":"2026-06-05","soi":"2026-06-16","hol":[],"src":"26"},{"co":"D","name":"Delta","op":88,"ship":"2026-03-17","pickup":"2026-03-20","td1":"2026-03-24","ph":{"grass":["2026-04-27","2026-05-01"],"t1":["2026-05-04","2026-05-07"],"t2":["2026-05-11","2026-05-13"],"bwt":["2026-05-18","2026-05-20"],"rap":"2026-05-21","crux":["2026-05-28","2026-05-30"]},"grad":"2026-06-12","soi":"2026-06-23","hol":["2026-05-18","2026-05-19","2026-05-20","2026-05-21"],"src":"26"},{"co":"M","name":"Mike","op":77,"ship":"2026-03-24","pickup":"2026-03-28","td1":"2026-03-31","ph":{"grass":["2026-05-04","2026-05-08"],"t1":["2026-05-11","2026-05-14"],"t2":["2026-05-18","2026-05-20"],"bwt":["2026-05-26","2026-05-28"],"rap":"2026-05-29","crux":["2026-06-04","2026-06-06"]},"grad":"2026-06-18","soi":"2026-06-30","hol":["2026-05-26","2026-05-27","2026-05-28","2026-06-18"],"src":"26"},{"co":"H","name":"Hotel","op":83,"ship":"2026-04-14","pickup":"2026-04-17","td1":"2026-04-21","ph":{"grass":["2026-05-25","2026-05-28"],"t1":["2026-06-02","2026-06-05"],"t2":["2026-06-08","2026-06-10"],"bwt":["2026-06-15","2026-06-18"],"rap":"2026-06-19","crux":["2026-06-23","2026-06-25"]},"grad":"2026-07-09","soi":"2026-07-21","hol":["2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-23","2026-06-24","2026-06-25","2026-07-09"],"src":"26"},{"co":"N","name":"November","op":83,"ship":"2026-04-21","pickup":"2026-04-24","td1":"2026-04-28","ph":{"grass":["2026-06-01","2026-06-05"],"t1":["2026-06-08","2026-06-11"],"t2":["2026-06-15","2026-06-17"],"bwt":["2026-06-22","2026-06-25"],"rap":"2026-06-26","crux":["2026-06-30","2026-07-02"]},"grad":"2026-07-17","soi":"2026-07-28","hol":["2026-06-30","2026-07-01","2026-07-02"],"src":"26"},{"co":"A","name":"Alpha","op":76,"ship":"2026-04-28","pickup":"2026-05-01","td1":"2026-05-05","ph":{"grass":["2026-06-08","2026-06-12"],"t1":["2026-06-15","2026-06-18"],"t2":["2026-06-22","2026-06-24"],"bwt":["2026-06-29","2026-07-01"],"rap":"2026-07-02","crux":["2026-07-09","2026-07-11"]},"grad":"2026-07-24","soi":"2026-08-04","hol":["2026-06-29","2026-06-30","2026-07-01","2026-07-02"],"src":"26"},{"co":"E","name":"Echo","op":69,"ship":"2026-05-05","pickup":"2026-05-08","td1":"2026-05-12","ph":{"grass":["2026-06-15","2026-06-18"],"t1":["2026-06-22","2026-06-25"],"t2":["2026-06-29","2026-07-01"],"bwt":["2026-07-06","2026-07-09"],"rap":"2026-07-10","crux":["2026-07-16","2026-07-18"]},"grad":"2026-07-31","soi":"2026-08-11","hol":["2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-29","2026-06-30","2026-07-01"],"src":"26"},{"co":"I","name":"India","op":63,"ship":"2026-05-12","pickup":"2026-05-16","td1":"2026-05-19","ph":{"grass":["2026-06-22","2026-06-26"],"t1":["2026-06-29","2026-07-02"],"t2":["2026-07-07","2026-07-09"],"bwt":["2026-07-13","2026-07-16"],"rap":"2026-07-17","crux":["2026-07-23","2026-07-25"]},"grad":"2026-08-07","soi":"2026-08-18","hol":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-07","2026-07-08","2026-07-09"],"src":"26"},{"co":"B","name":"Bravo","op":42,"ship":"2026-05-19","pickup":"2026-05-23","td1":"2026-05-26","ph":{"grass":["2026-06-29","2026-07-02"],"t1":["2026-07-07","2026-07-10"],"t2":["2026-07-13","2026-07-15"],"bwt":["2026-07-20","2026-07-23"],"rap":"2026-07-24","crux":["2026-07-30","2026-08-01"]},"grad":"2026-08-14","soi":"2026-08-25","hol":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-07","2026-07-08","2026-07-09","2026-07-10"],"src":"26"},{"co":"F","name":"Fox","op":35,"ship":"2026-05-26","pickup":"2026-05-30","td1":"2026-06-02","ph":{"grass":["2026-07-07","2026-07-10"],"t1":["2026-07-13","2026-07-16"],"t2":["2026-07-20","2026-07-22"],"bwt":["2026-07-27","2026-07-30"],"rap":"2026-07-31","crux":["2026-08-06","2026-08-08"]},"grad":"2026-08-21","soi":"2026-09-01","hol":["2026-07-07","2026-07-08","2026-07-09","2026-07-10"],"src":"26"},{"co":"K","name":"Kilo","op":35,"ship":"2026-06-02","pickup":"2026-06-06","td1":"2026-06-09","ph":{"grass":["2026-07-13","2026-07-17"],"t1":["2026-07-20","2026-07-23"],"t2":["2026-07-27","2026-07-29"],"bwt":["2026-08-03","2026-08-06"],"rap":"2026-08-07","crux":["2026-08-13","2026-08-15"]},"grad":"2026-08-28","soi":"2026-09-08","hol":[],"src":"26"},{"co":"C","name":"Charlie","op":28,"ship":"2026-06-09","pickup":"2026-06-13","td1":"2026-06-16","ph":{"grass":["2026-07-20","2026-07-24"],"t1":["2026-07-27","2026-07-30"],"t2":["2026-08-03","2026-08-05"],"bwt":["2026-08-10","2026-08-13"],"rap":"2026-08-14","crux":["2026-08-20","2026-08-22"]},"grad":"2026-09-04","soi":"2026-09-15","hol":[],"src":"26"},{"co":"G","name":"Golf","op":28,"ship":"2026-06-16","pickup":"2026-06-20","td1":"2026-06-23","ph":{"grass":["2026-07-27","2026-07-31"],"t1":["2026-08-03","2026-08-06"],"t2":["2026-08-10","2026-08-12"],"bwt":["2026-08-17","2026-08-20"],"rap":"2026-08-21","crux":["2026-08-27","2026-08-29"]},"grad":"2026-09-11","soi":"2026-09-22","hol":[],"src":"26"},{"co":"L","name":"Lima","op":21,"ship":"2026-06-23","pickup":"2026-06-27","td1":"2026-06-30","ph":{"grass":["2026-08-03","2026-08-07"],"t1":["2026-08-10","2026-08-13"],"t2":["2026-08-17","2026-08-19"],"bwt":["2026-08-24","2026-08-27"],"rap":"2026-08-28","crux":["2026-09-03","2026-09-05"]},"grad":"2026-09-18","soi":"2026-09-29","hol":[],"src":"26"},{"co":"D","name":"Delta","op":28,"ship":"2026-07-07","pickup":"2026-07-11","td1":"2026-07-14","ph":{"grass":["2026-08-17","2026-08-21"],"t1":["2026-08-24","2026-08-27"],"t2":["2026-08-31","2026-09-02"],"bwt":["2026-09-08","2026-09-10"],"rap":"2026-09-11","crux":["2026-09-17","2026-09-19"]},"grad":"2026-10-02","soi":"2026-10-13","hol":["2026-09-08","2026-09-09","2026-09-10","2026-09-11"],"src":"26"},{"co":"M","name":"Mike","op":29,"ship":"2026-07-14","pickup":"2026-07-18","td1":"2026-07-21","ph":{"grass":["2026-08-24","2026-08-27"],"t1":["2026-08-31","2026-09-03"],"t2":["2026-09-08","2026-09-10"],"bwt":["2026-09-14","2026-09-17"],"rap":"2026-09-18","crux":["2026-09-24","2026-09-26"]},"grad":"2026-10-09","soi":"2026-10-20","hol":["2026-09-08","2026-09-09","2026-09-10"],"src":"26"},{"co":"H","name":"Hotel","op":22,"ship":"2026-07-21","pickup":"2026-07-25","td1":"2026-07-28","ph":{"grass":["2026-08-31","2026-09-03"],"t1":["2026-09-08","2026-09-11"],"t2":["2026-09-14","2026-09-16"],"bwt":["2026-09-21","2026-09-24"],"rap":"2026-09-25","crux":["2026-10-01","2026-10-03"]},"grad":"2026-10-16","soi":"2026-10-27","hol":["2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-08","2026-09-09","2026-09-10","2026-09-11"],"src":"26"},{"co":"N","name":"November","op":14,"ship":"2026-07-28","pickup":"2026-08-01","td1":"2026-08-04","ph":{"grass":["2026-09-08","2026-09-11"],"t1":["2026-09-14","2026-09-17"],"t2":["2026-09-21","2026-09-23"],"bwt":["2026-09-28","2026-10-01"],"rap":"2026-10-02","crux":["2026-10-08","2026-10-10"]},"grad":"2026-10-23","soi":"2026-11-03","hol":["2026-09-08","2026-09-09","2026-09-10","2026-09-11"],"src":"26"},{"co":"A","name":"Alpha","op":14,"ship":"2026-08-04","pickup":"2026-08-08","td1":"2026-08-11","ph":{"grass":["2026-09-14","2026-09-18"],"t1":["2026-09-21","2026-09-24"],"t2":["2026-09-28","2026-09-30"],"bwt":["2026-10-05","2026-10-07"],"rap":"2026-10-08","crux":["2026-10-15","2026-10-17"]},"grad":"2026-10-30","soi":"2026-11-10","hol":["2026-10-05","2026-10-06","2026-10-07","2026-10-08"],"src":"26"},{"co":"E","name":"Echo","op":14,"ship":"2026-08-11","pickup":"2026-08-15","td1":"2026-08-18","ph":{"grass":["2026-09-21","2026-09-25"],"t1":["2026-09-28","2026-10-01"],"t2":["2026-10-05","2026-10-07"],"bwt":["2026-10-13","2026-10-15"],"rap":"2026-10-16","crux":["2026-10-22","2026-10-24"]},"grad":"2026-11-06","soi":"2026-11-17","hol":["2026-10-05","2026-10-06","2026-10-07","2026-10-13","2026-10-14","2026-10-15","2026-10-16"],"src":"26"},{"co":"I","name":"India","op":14,"ship":"2026-08-18","pickup":"2026-08-22","td1":"2026-08-25","ph":{"grass":["2026-09-28","2026-10-02"],"t1":["2026-10-05","2026-10-08"],"t2":["2026-10-13","2026-10-15"],"bwt":["2026-10-19","2026-10-22"],"rap":"2026-10-23","crux":["2026-10-29","2026-10-31"]},"grad":"2026-11-13","soi":"2026-11-24","hol":["2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-13","2026-10-14","2026-10-15"],"src":"26"},{"co":"B","name":"Bravo","op":14,"ship":"2026-08-25","pickup":"2026-08-29","td1":"2026-09-01","ph":{"grass":["2026-10-05","2026-10-08"],"t1":["2026-10-13","2026-10-16"],"t2":["2026-10-19","2026-10-21"],"bwt":["2026-10-26","2026-10-29"],"rap":"2026-10-30","crux":["2026-11-05","2026-11-07"]},"grad":"2026-11-20","soi":"2026-12-01","hol":["2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-13","2026-10-14","2026-10-15","2026-10-16"],"src":"26"},{"co":"F","name":"Fox","op":14,"ship":"2026-09-01","pickup":"2026-09-05","td1":"2026-09-08","ph":{"grass":["2026-10-13","2026-10-16"],"t1":["2026-10-19","2026-10-22"],"t2":["2026-10-26","2026-10-28"],"bwt":["2026-11-02","2026-11-05"],"rap":"2026-11-06","crux":["2026-11-12","2026-11-14"]},"grad":"2026-11-25","soi":"2026-12-08","hol":["2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-11-25"],"src":"26"},{"co":"K","name":"Kilo","op":14,"ship":"2026-09-08","pickup":"2026-09-12","td1":"2026-09-15","ph":{"grass":["2026-10-19","2026-10-23"],"t1":["2026-10-26","2026-10-29"],"t2":["2026-11-02","2026-11-04"],"bwt":["2026-11-12","2026-11-14"],"rap":"2026-11-15","crux":["2026-11-19","2026-11-21"]},"grad":"2026-12-04","soi":"2027-01-12","hol":["2026-11-12","2026-11-13","2026-11-14","2026-11-15"],"src":"26"},{"co":"C","name":"Charlie","op":14,"ship":"2026-09-15","pickup":"2026-09-19","td1":"2026-09-22","ph":{"grass":["2026-10-26","2026-10-30"],"t1":["2026-11-02","2026-11-05"],"t2":["2026-11-12","2026-11-15"],"bwt":["2026-11-16","2026-11-19"],"rap":"2026-11-20","crux":["2026-11-23","2026-11-25"]},"grad":"2026-12-11","soi":"2027-01-12","hol":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-23","2026-11-24","2026-11-25"],"src":"26"},{"co":"G","name":"Golf","op":44,"ship":"2026-10-13","pickup":"2026-10-16","td1":"2026-10-20","ph":{"grass":["2026-11-23","2026-11-27"],"t1":["2026-11-30","2026-12-04"],"t2":["2026-12-07","2026-12-09"],"bwt":["2026-12-14","2026-12-17"],"rap":"2026-12-18","crux":["2026-12-22","2026-12-24"]},"grad":"2027-01-08","soi":"2027-01-19","hol":["2026-12-22","2026-12-23","2026-12-24"],"src":"27"},{"co":"L","name":"Lima","op":41,"ship":"2026-10-27","pickup":"2026-10-30","td1":"2026-11-03","ph":{"grass":["2026-12-07","2026-12-11"],"t1":["2026-12-14","2026-12-18"],"t2":["2026-12-20","2026-12-23"],"bwt":["2026-12-28","2026-12-30"],"rap":"2026-12-31","crux":["2027-01-07","2027-01-09"]},"grad":"2027-01-22","soi":"2027-02-02","hol":["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"src":"27"},{"co":"D","name":"Delta","op":34,"ship":"2026-11-03","pickup":"2026-11-06","td1":"2026-11-10","ph":{"grass":["2026-12-14","2026-12-18"],"t1":["2026-12-20","2026-12-23"],"t2":["2026-12-28","2026-12-31"],"bwt":["2027-01-04","2027-01-07"],"rap":"2027-01-08","crux":["2027-01-13","2027-01-15"]},"grad":"2027-01-29","soi":"2027-02-09","hol":["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"src":"27"},{"co":"M","name":"Mike","op":41,"ship":"2026-11-17","pickup":"2026-11-20","td1":"2026-11-24","ph":{"grass":["2026-12-28","2026-12-31"],"t1":["2027-01-04","2027-01-08"],"t2":["2027-01-11","2027-01-14"],"bwt":["2027-01-19","2027-01-21"],"rap":"2027-01-22","crux":["2027-01-28","2027-01-30"]},"grad":"2027-02-12","soi":"2027-02-23","hol":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-14","2027-01-19","2027-01-20","2027-01-21"],"src":"27"},{"co":"H","name":"Hotel","op":63,"ship":"2026-12-15","pickup":"2026-12-19","td1":"2026-12-22","ph":{"grass":["2027-01-26","2027-01-29"],"t1":["2027-02-01","2027-02-05"],"t2":["2027-02-08","2027-02-11"],"bwt":["2027-02-16","2027-02-18"],"rap":"2027-02-19","crux":["2027-02-25","2027-02-27"]},"grad":"2027-03-12","soi":"2027-03-23","hol":["2027-01-26","2027-01-27","2027-01-28","2027-01-29","2027-02-11","2027-02-16"],"src":"27"},{"co":"N","name":"November","op":77,"ship":"2027-01-05","pickup":"2027-01-09","td1":"2027-01-12","ph":{"grass":["2027-02-16","2027-02-19"],"t1":["2027-02-22","2027-02-26"],"t2":["2027-03-01","2027-03-03"],"bwt":["2027-03-08","2027-03-11"],"rap":"2027-03-12","crux":["2027-03-18","2027-03-20"]},"grad":"2027-04-02","soi":"2027-04-13","hol":["2027-02-16","2027-02-17","2027-02-18","2027-02-19"],"src":"27"},{"co":"A","name":"Alpha","op":76,"ship":"2027-01-12","pickup":"2027-01-15","td1":"2027-01-19","ph":{"grass":["2027-02-22","2027-02-26"],"t1":["2027-03-01","2027-03-05"],"t2":["2027-03-08","2027-03-10"],"bwt":["2027-03-15","2027-03-18"],"rap":"2027-03-19","crux":["2027-03-25","2027-03-27"]},"grad":"2027-04-09","soi":"2027-04-20","hol":[],"src":"27"},{"co":"E","name":"Echo","op":83,"ship":"2027-01-26","pickup":"2027-01-29","td1":"2027-02-02","ph":{"grass":["2027-03-08","2027-03-12"],"t1":["2027-03-15","2027-03-19"],"t2":["2027-03-22","2027-03-24"],"bwt":["2027-03-29","2027-04-01"],"rap":"2027-04-02","crux":["2027-04-08","2027-04-10"]},"grad":"2027-04-23","soi":"2027-05-04","hol":[],"src":"27"},{"co":"I","name":"India","op":83,"ship":"2027-02-02","pickup":"2027-02-05","td1":"2027-02-09","ph":{"grass":["2027-03-15","2027-03-19"],"t1":["2027-03-22","2027-03-26"],"t2":["2027-03-29","2027-03-31"],"bwt":["2027-04-05","2027-04-08"],"rap":"2027-04-09","crux":["2027-04-15","2027-04-17"]},"grad":"2027-04-30","soi":"2027-05-11","hol":[],"src":"27"},{"co":"B","name":"Bravo","op":84,"ship":"2027-02-08","pickup":"2027-02-13","td1":"2027-02-16","ph":{"grass":["2027-03-22","2027-03-26"],"t1":["2027-03-29","2027-04-02"],"t2":["2027-04-05","2027-04-07"],"bwt":["2027-04-12","2027-04-15"],"rap":"2027-04-16","crux":["2027-04-22","2027-04-24"]},"grad":"2027-05-07","soi":"2027-05-18","hol":[],"src":"27"},{"co":"F","name":"Fox","op":92,"ship":"2027-02-23","pickup":"2027-02-26","td1":"2027-03-02","ph":{"grass":["2027-04-05","2027-04-09"],"t1":["2027-04-12","2027-04-16"],"t2":["2027-04-19","2027-04-21"],"bwt":["2027-04-26","2027-04-29"],"rap":"2027-04-30","crux":["2027-05-06","2027-05-08"]},"grad":"2027-05-21","soi":"2027-06-01","hol":[],"src":"27"},{"co":"K","name":"Kilo","op":97,"ship":"2027-03-09","pickup":"2027-03-12","td1":"2027-03-16","ph":{"grass":["2027-04-19","2027-04-23"],"t1":["2027-04-26","2027-04-30"],"t2":["2027-05-03","2027-05-05"],"bwt":["2027-05-10","2027-05-13"],"rap":"2027-05-14","crux":["2027-05-20","2027-05-22"]},"grad":"2027-06-04","soi":"2027-06-15","hol":[],"src":"27"},{"co":"C","name":"Charlie","op":97,"ship":"2027-03-16","pickup":"2027-03-19","td1":"2027-03-23","ph":{"grass":["2027-04-26","2027-04-30"],"t1":["2027-05-03","2027-05-07"],"t2":["2027-05-10","2027-05-12"],"bwt":["2027-05-17","2027-05-19"],"rap":"2027-05-20","crux":["2027-05-27","2027-05-29"]},"grad":"2027-06-11","soi":"2027-06-22","hol":[],"src":"27"},{"co":"G","name":"Golf","op":77,"ship":"2027-03-23","pickup":"2027-03-27","td1":"2027-03-30","ph":{"grass":["2027-05-03","2027-05-07"],"t1":["2027-05-10","2027-05-14"],"t2":["2027-05-17","2027-05-19"],"bwt":["2027-05-25","2027-05-27"],"rap":"2027-05-28","crux":["2027-06-03","2027-06-05"]},"grad":"2027-06-17","soi":"2027-06-29","hol":["2027-05-25","2027-05-26","2027-05-27","2027-06-17"],"src":"27"},{"co":"L","name":"Lima","op":83,"ship":"2027-04-13","pickup":"2027-04-16","td1":"2027-04-20","ph":{"grass":["2027-05-24","2027-05-27"],"t1":["2027-06-01","2027-06-04"],"t2":["2027-06-07","2027-06-09"],"bwt":["2027-06-14","2027-06-16"],"rap":"2027-06-17","crux":["2027-06-24","2027-06-26"]},"grad":"2027-07-09","soi":"2027-07-20","hol":["2027-06-01","2027-06-02","2027-06-03","2027-06-04","2027-06-14","2027-06-15","2027-06-16","2027-06-17"],"src":"27"},{"co":"D","name":"Delta","op":83,"ship":"2027-04-20","pickup":"2027-04-23","td1":"2027-04-27","ph":{"grass":["2027-05-31","2027-06-04"],"t1":["2027-06-07","2027-06-11"],"t2":["2027-06-14","2027-06-16"],"bwt":["2027-06-21","2027-06-24"],"rap":"2027-06-25","crux":["2027-07-01","2027-07-03"]},"grad":"2027-07-16","soi":"2027-07-27","hol":[],"src":"27"},{"co":"M","name":"Mike","op":76,"ship":"2027-04-27","pickup":"2027-04-30","td1":"2027-05-04","ph":{"grass":["2027-06-07","2027-06-11"],"t1":["2027-06-14","2027-06-17"],"t2":["2027-06-21","2027-06-23"],"bwt":["2027-06-28","2027-06-30"],"rap":"2027-07-01","crux":["2027-07-08","2027-07-10"]},"grad":"2027-07-23","soi":"2027-08-03","hol":["2027-06-14","2027-06-15","2027-06-16","2027-06-17","2027-06-28","2027-06-29","2027-06-30","2027-07-01"],"src":"27"},{"co":"H","name":"Hotel","op":55,"ship":"2027-05-04","pickup":"2027-05-07","td1":"2027-05-11","ph":{"grass":["2027-06-14","2027-06-17"],"t1":["2027-06-21","2027-06-25"],"t2":["2027-06-28","2027-06-30"],"bwt":["2027-07-05","2027-07-08"],"rap":"2027-07-09","crux":["2027-07-15","2027-07-17"]},"grad":"2027-07-30","soi":"2027-08-10","hol":["2027-06-14","2027-06-15","2027-06-16","2027-06-17","2027-06-28","2027-06-29","2027-06-30"],"src":"27"},{"co":"N","name":"November","op":42,"ship":"2027-05-11","pickup":"2027-05-15","td1":"2027-05-18","ph":{"grass":["2027-06-21","2027-06-25"],"t1":["2027-06-28","2027-07-01"],"t2":["2027-07-06","2027-07-08"],"bwt":["2027-07-12","2027-07-15"],"rap":"2027-07-16","crux":["2027-07-22","2027-07-24"]},"grad":"2027-08-06","soi":"2027-08-17","hol":["2027-06-28","2027-06-29","2027-06-30","2027-07-01","2027-07-06","2027-07-07","2027-07-08"],"src":"27"},{"co":"A","name":"Alpha","op":42,"ship":"2027-05-18","pickup":"2027-05-22","td1":"2027-05-25","ph":{"grass":["2027-06-28","2027-07-01"],"t1":["2027-07-06","2027-07-09"],"t2":["2027-07-12","2027-07-14"],"bwt":["2027-07-19","2027-07-22"],"rap":"2027-07-23","crux":["2027-07-29","2027-07-31"]},"grad":"2027-08-13","soi":"2027-08-24","hol":["2027-06-28","2027-06-29","2027-06-30","2027-07-01","2027-07-06","2027-07-07","2027-07-08","2027-07-09"],"src":"27"},{"co":"E","name":"Echo","op":35,"ship":"2027-05-25","pickup":"2027-05-29","td1":"2027-06-01","ph":{"grass":["2027-07-06","2027-07-09"],"t1":["2027-07-12","2027-07-16"],"t2":["2027-07-19","2027-07-21"],"bwt":["2027-07-26","2027-07-29"],"rap":"2027-07-30","crux":["2027-08-05","2027-08-07"]},"grad":"2027-08-20","soi":"2027-08-31","hol":["2027-07-06","2027-07-07","2027-07-08","2027-07-09"],"src":"27"},{"co":"I","name":"India","op":42,"ship":"2027-06-08","pickup":"2027-06-12","td1":"2027-06-15","ph":{"grass":["2027-07-19","2027-07-23"],"t1":["2027-07-26","2027-07-30"],"t2":["2027-08-02","2027-08-04"],"bwt":["2027-08-09","2027-08-12"],"rap":"2027-08-13","crux":["2027-08-19","2027-08-21"]},"grad":"2027-09-03","soi":"2027-09-14","hol":[],"src":"27"},{"co":"B","name":"Bravo","op":42,"ship":"2027-06-15","pickup":"2027-06-19","td1":"2027-06-22","ph":{"grass":["2027-07-26","2027-07-30"],"t1":["2027-08-02","2027-08-06"],"t2":["2027-08-09","2027-08-11"],"bwt":["2027-08-16","2027-08-19"],"rap":"2027-08-20","crux":["2027-08-26","2027-08-28"]},"grad":"2027-09-10","soi":"2027-09-21","hol":[],"src":"27"},{"co":"F","name":"Fox","op":35,"ship":"2027-06-22","pickup":"2027-06-26","td1":"2027-06-29","ph":{"grass":["2027-08-02","2027-08-06"],"t1":["2027-08-09","2027-08-13"],"t2":["2027-08-16","2027-08-18"],"bwt":["2027-08-23","2027-08-26"],"rap":"2027-08-27","crux":["2027-09-02","2027-09-04"]},"grad":"2027-09-17","soi":"2027-09-28","hol":[],"src":"27"},{"co":"K","name":"Kilo","op":28,"ship":"2027-06-29","pickup":"2027-07-03","td1":"2027-07-06","ph":{"grass":["2027-08-09","2027-08-13"],"t1":["2027-08-16","2027-08-20"],"t2":["2027-08-23","2027-08-25"],"bwt":["2027-08-30","2027-09-01"],"rap":"2027-09-02","crux":["2027-09-09","2027-09-11"]},"grad":"2027-09-24","soi":"2027-10-05","hol":["2027-08-30","2027-08-31","2027-09-01","2027-09-02"],"src":"27"},{"co":"C","name":"Charlie","op":28,"ship":"2027-07-06","pickup":"2027-07-10","td1":"2027-07-13","ph":{"grass":["2027-08-16","2027-08-20"],"t1":["2027-08-23","2027-08-27"],"t2":["2027-08-30","2027-09-01"],"bwt":["2027-09-07","2027-09-09"],"rap":"2027-09-10","crux":["2027-09-16","2027-09-18"]},"grad":"2027-10-01","soi":"2027-10-12","hol":["2027-09-07","2027-09-08","2027-09-09","2027-09-10"],"src":"27"},{"co":"G","name":"Golf","op":29,"ship":"2027-07-13","pickup":"2027-07-17","td1":"2027-07-20","ph":{"grass":["2027-08-23","2027-08-26"],"t1":["2027-08-30","2027-09-02"],"t2":["2027-09-07","2027-09-09"],"bwt":["2027-09-13","2027-09-16"],"rap":"2027-09-17","crux":["2027-09-23","2027-09-25"]},"grad":"2027-10-08","soi":"2027-10-19","hol":["2027-08-30","2027-08-31","2027-09-01","2027-09-02","2027-09-07","2027-09-08","2027-09-09"],"src":"27"},{"co":"L","name":"Lima","op":14,"ship":"2027-07-20","pickup":"2027-07-24","td1":"2027-07-27","ph":{"grass":["2027-08-30","2027-09-03"],"t1":["2027-09-07","2027-09-10"],"t2":["2027-09-13","2027-09-15"],"bwt":["2027-09-20","2027-09-23"],"rap":"2027-09-24","crux":["2027-09-30","2027-10-02"]},"grad":"2027-10-15","soi":"2027-10-26","hol":["2027-09-07","2027-09-08","2027-09-09","2027-09-10"],"src":"27"},{"co":"D","name":"Delta","op":14,"ship":"2027-07-27","pickup":"2027-07-31","td1":"2027-08-03","ph":{"grass":["2027-09-07","2027-09-10"],"t1":["2027-09-13","2027-09-17"],"t2":["2027-09-20","2027-09-22"],"bwt":["2027-09-27","2027-09-30"],"rap":"2027-10-01","crux":["2027-10-07","2027-10-09"]},"grad":"2027-10-22","soi":"2027-11-02","hol":["2027-09-07","2027-09-08","2027-09-09","2027-09-10"],"src":"27"},{"co":"M","name":"Mike","op":14,"ship":"2027-08-03","pickup":"2027-08-07","td1":"2027-08-10","ph":{"grass":["2027-09-13","2027-09-17"],"t1":["2027-09-20","2027-09-24"],"t2":["2027-09-27","2027-09-29"],"bwt":["2027-10-04","2027-10-06"],"rap":"2027-10-07","crux":["2027-10-14","2027-10-16"]},"grad":"2027-10-29","soi":"2027-11-09","hol":["2027-10-04","2027-10-05","2027-10-06","2027-10-07"],"src":"27"},{"co":"H","name":"Hotel","op":14,"ship":"2027-08-10","pickup":"2027-08-14","td1":"2027-08-17","ph":{"grass":["2027-09-20","2027-09-24"],"t1":["2027-09-27","2027-10-01"],"t2":["2027-10-04","2027-10-06"],"bwt":["2027-10-12","2027-10-14"],"rap":"2027-10-15","crux":["2027-10-21","2027-10-23"]},"grad":"2027-11-05","soi":"2027-11-16","hol":["2027-10-04","2027-10-05","2027-10-06","2027-10-12","2027-10-13","2027-10-14","2027-10-15"],"src":"27"},{"co":"N","name":"November","op":14,"ship":"2027-08-17","pickup":"2027-08-21","td1":"2027-08-24","ph":{"grass":["2027-09-27","2027-10-01"],"t1":["2027-10-04","2027-10-07"],"t2":["2027-10-12","2027-10-14"],"bwt":["2027-10-18","2027-10-21"],"rap":"2027-10-22","crux":["2027-10-28","2027-10-30"]},"grad":"2027-11-10","soi":"2027-11-23","hol":["2027-10-04","2027-10-05","2027-10-06","2027-10-07","2027-10-12","2027-10-13","2027-10-14","2027-11-10"],"src":"27"},{"co":"A","name":"Alpha","op":14,"ship":"2027-08-24","pickup":"2027-08-28","td1":"2027-08-31","ph":{"grass":["2027-10-04","2027-10-07"],"t1":["2027-10-12","2027-10-15"],"t2":["2027-10-18","2027-10-20"],"bwt":["2027-10-25","2027-10-28"],"rap":"2027-10-29","crux":["2027-11-04","2027-11-06"]},"grad":"2027-11-19","soi":"2027-11-30","hol":["2027-10-04","2027-10-05","2027-10-06","2027-10-07","2027-10-12","2027-10-13","2027-10-14","2027-10-15"],"src":"27"},{"co":"E","name":"Echo","op":14,"ship":"2027-08-31","pickup":"2027-09-04","td1":"2027-09-07","ph":{"grass":["2027-10-12","2027-10-15"],"t1":["2027-10-18","2027-10-22"],"t2":["2027-10-25","2027-10-27"],"bwt":["2027-11-01","2027-11-04"],"rap":"2027-11-05","crux":["2027-11-08","2027-11-10"]},"grad":"2027-11-24","soi":"2027-12-07","hol":["2027-10-12","2027-10-13","2027-10-14","2027-10-15","2027-11-08","2027-11-09","2027-11-10","2027-11-24"],"src":"27"},{"co":"I","name":"India","op":7,"ship":"2027-09-07","pickup":"2027-09-11","td1":"2027-09-14","ph":{"grass":["2027-10-18","2027-10-22"],"t1":["2027-10-25","2027-10-29"],"t2":["2027-11-01","2027-11-03"],"bwt":["2027-11-07","2027-11-09"],"rap":"2027-11-10","crux":["2027-11-18","2027-11-20"]},"grad":"2027-12-03","soi":"2028-01-11","hol":["2027-11-07","2027-11-08","2027-11-09","2027-11-10"],"src":"27"},{"co":"B","name":"Bravo","op":7,"ship":"2027-09-14","pickup":"2027-09-18","td1":"2027-09-21","ph":{"grass":["2027-10-25","2027-10-29"],"t1":["2027-11-01","2027-11-05"],"t2":["2027-11-07","2027-11-10"],"bwt":["2027-11-15","2027-11-18"],"rap":"2027-11-19","crux":["2027-11-22","2027-11-24"]},"grad":"2027-12-10","soi":"2028-01-11","hol":["2027-11-07","2027-11-08","2027-11-09","2027-11-10","2027-11-22","2027-11-23","2027-11-24"],"src":"27"},{"co":"F","name":"Fox","op":27,"ship":"2027-10-12","pickup":"2027-10-15","td1":"2027-10-19","ph":{"grass":["2027-11-21","2027-11-24"],"t1":["2027-11-29","2027-12-03"],"t2":["2027-12-06","2027-12-08"],"bwt":["2027-12-13","2027-12-16"],"rap":"2027-12-17","crux":["2027-12-21","2027-12-23"]},"grad":"2028-01-07","soi":"2028-01-18","hol":["2027-11-21","2027-11-22","2027-11-23","2027-11-24","2027-12-21","2027-12-22","2027-12-23"],"src":"27","plan":1},{"co":"K","name":"Kilo","op":34,"ship":"2027-10-26","pickup":"2027-10-29","td1":"2027-11-02","ph":{"grass":["2027-12-06","2027-12-10"],"t1":["2027-12-13","2027-12-17"],"t2":["2027-12-19","2027-12-22"],"bwt":["2027-12-27","2027-12-30"],"rap":"2027-12-31","crux":["2028-01-06","2028-01-08"]},"grad":"2028-01-21","soi":"2028-02-01","hol":["2027-12-19","2027-12-20","2027-12-21","2027-12-22"],"src":"27","plan":1},{"co":"C","name":"Charlie","op":34,"ship":"2027-11-02","pickup":"2027-11-05","td1":"2027-11-09","ph":{"grass":["2027-12-13","2027-12-17"],"t1":["2027-12-19","2027-12-22"],"t2":["2027-12-27","2027-12-29"],"bwt":["2028-01-03","2028-01-06"],"rap":"2028-01-07","crux":["2028-01-13","2028-01-15"]},"grad":"2028-01-28","soi":"2028-02-08","hol":["2027-12-19","2027-12-20","2027-12-21","2027-12-22"],"src":"27","plan":1},{"co":"G","name":"Golf","op":41,"ship":"2027-11-16","pickup":"2027-11-19","td1":"2027-11-23","ph":{"grass":["2027-12-27","2027-12-30"],"t1":["2028-01-03","2028-01-07"],"t2":["2028-01-10","2028-01-12"],"bwt":["2028-01-17","2028-01-20"],"rap":"2028-01-21","crux":["2028-01-27","2028-01-29"]},"grad":"2028-02-11","soi":"2028-02-22","hol":["2027-12-27","2027-12-28","2027-12-29","2027-12-30"],"src":"27","plan":1},{"co":"L","name":"Lima","op":48,"ship":"2027-11-30","pickup":"2027-12-03","td1":"2027-12-07","ph":{"grass":["2028-01-10","2028-01-14"],"t1":["2028-01-17","2028-01-20"],"t2":["2028-01-24","2028-01-26"],"bwt":["2028-01-31","2028-02-03"],"rap":"2028-02-04","crux":["2028-02-10","2028-02-12"]},"grad":"2028-02-25","soi":"2028-03-07","hol":[],"src":"27","plan":1},{"co":"D","name":"Delta","op":48,"ship":"2027-12-07","pickup":"2027-12-10","td1":"2027-12-14","ph":{"grass":["2028-01-17","2028-01-21"],"t1":["2028-01-21","2028-01-24"],"t2":["2028-01-31","2028-02-02"],"bwt":["2028-02-07","2028-02-10"],"rap":"2028-02-11","crux":["2028-02-17","2028-02-19"]},"grad":"2028-03-03","soi":"2028-03-14","hol":[],"src":"27","plan":1}],"split":["T7","T8","T19","T20","T22","T24","T25","T26","T27","T42","T43","T44","T45","T55","T56","M5"],"src":{"26":"MPP FY26 ver 20251031 Change 1","27":"MPP 2027 ver 20260827"}}
 ;
 
 /* ---------- flatten matrix into a day sequence ---------- */
@@ -463,9 +583,9 @@ DATA.weeks.forEach(w=>{
 
 const DAYMS=864e5;
 const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
-const fmt=d=>d.toLocaleDateString('en-US',{day:'2-digit',month:'short',year:'2-digit'})
-             .toUpperCase().replace(/ /g,'-');
-const fmtS=d=>d.toLocaleDateString('en-US',{day:'2-digit',month:'short'}).toUpperCase();
+const MON3=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const fmt=d=>`${String(d.getDate()).padStart(2,'0')}-${MON3[d.getMonth()]}-${String(d.getFullYear()).slice(2)}`;
+const fmtS=d=>`${String(d.getDate()).padStart(2,'0')} ${MON3[d.getMonth()]}`;
 
 /* The Matrix grid is keyed to WEEKDAY, not to elapsed days.
    F1 sits in the Forming row's Sat slot whatever its real weekday
@@ -534,21 +654,26 @@ function evHtml(items,big,tmap,samLine){
   tmap=tmap||{};
   return items.map((t,ix)=>{
     if(!t) return "";
-    const tc=tmap[String(ix)]
+    const o=!samLine&&oth(t);   /* the grid never dims: only detail views do */
+    const tc=(tmap[String(ix)]&&!o)
       ?`<span class="${big?"tm":"mtm"}">${tmap[String(ix)]}</span>`:"";
     const evSpan = t[0]==="*"
       ? (()=>{const[x,c]=t.slice(1).split("|");
-          return `<span class="ev hl hl-${c}">${x}</span>`;})()
-      : `<span class="ev">${t}</span>`;
+          return `<span class="ev hl hl-${c} ${o?"oth":""}">${x}</span>`;})()
+      : `<span class="ev ${o?"oth":""}">${t}</span>`;
     return samLine ? `<span class="evln">${evSpan}${tc}</span>` : `${evSpan}${tc}`;
   }).join("");
 }
-const tagHtml=t=>{ if(!t)return""; const[x,c]=t.split("|");
-  return `<span class="tag hl-${c}">${x}</span>`; };
+const tagHtml=(t,nodim)=>{ if(!t)return""; const[x,c]=t.split("|");
+  return `<span class="tag hl-${c} ${(!nodim&&oth(t))?"oth":""}">${x}</span>`; };
 
 /* ---------- render ---------- */
 function render(){
   closeDPop();
+  savePrefs();
+  document.getElementById('me').value=ME;
+  document.getElementById('serBar').innerHTML=serPair().replace(/^<span class="serpair">|<\/span>$/g,"");
+  renderStrip();
   document.getElementById('today').textContent="VIEW: "+
     VIEW.toLocaleDateString('en-US',{weekday:'short',day:'2-digit',
       month:'short',year:'numeric'}).toUpperCase();
@@ -631,12 +756,14 @@ function cellHtml(cl,at,W,extra){
   let dstr="";
   const me=DATA.cos.filter(c=>c.co===ME)
         .find(c=>VIEW>=P(c.ship)&&VIEW<=P(c.grad));
-  if(me){ const d=dateOf(me,i); if(d) dstr=fmtS(d); }
+  let hn=null;
+  if(me){ const d=dateOf(me,i); if(d){ dstr=fmtS(d); hn=holOf(me,d); } }
 
-  return `<td class="${cls}" data-i="${i}">`+
+  return `<td class="${cls} ${hn?"hol":""}" data-i="${i}"${hn?` title="Holiday (${hn}): check for a published holiday MTS"`:""}>`+
     `<span class="did">${cl.id}</span>`+
     (dstr?`<span class="dat">${dstr}</span>`:"")+
-    tagHtml(cl.tag)+evHtml(cl.items,0,cl.tm,true)+
+    (hn?`<span class="holt">HOLIDAY</span>`:"")+
+    tagHtml(cl.tag,true)+evHtml(cl.items,0,tmBoth(cl),true)+
     (vis.length?`<div class="pins">`+vis.map(c=>
       `<span class="pin ${c.co===ME?"me":""}" title="${c.name}">${c.co}</span>`
     ).join("")+`</div>`:"")+`</td>`;
@@ -652,7 +779,7 @@ function renderDay(W,at,act){
       `Switch companies, change the date, or use the All view.</p></div></div>`;
     return;
   }
-  const s=SEQ[W.cur], cl=s.cell;
+  const s=SEQ[W.cur], cl=s.cell; DIM=isSplit(cl);
   const dow=DAYS[s.di]||"";
   const onDay=at[W.cur]||[];
   box.innerHTML=
@@ -661,10 +788,9 @@ function renderDay(W,at,act){
           <span class="sub">WEEK ${s.wk} &nbsp;|&nbsp; ${fmt(VIEW)}</span></h2>
       <div class="daygrid">
         <div class="dcol">
+          ${holBan(holOf(cycAt(ME,VIEW),VIEW))}
           <h3>EVENTS</h3>
-          ${tagHtml(cl.tag)}
-          ${cl.items.length?evHtml(cl.items,1,cl.tm)
-            :"<span class='ev' style='color:#888;font-style:italic'>No scheduled events</span>"}
+          <ul class="evl">${evList(cl)}</ul>
         </div>
         <div class="dcol">
           <h3>REGIMENT ON THIS CELL</h3>
@@ -697,20 +823,25 @@ function renderRail(act){
     const id=i!==null?SEQ[i].cell.id:"Outpost";
     const ph=i!==null?(SEQ[i].band||wkLabel(i)):"";
     const dtg=Math.round((P(c.grad)-VIEW)/DAYMS);
-    h+=`<div class="rl ${c.co===ME?"me":""}" data-co="${c.co}">
+    const ex=EXP===c.co;
+    h+=`<div class="rl ${c.co===ME?"me":""} ${ex?"exp":""}" data-co="${c.co}">
           <span class="dot">${c.co}</span>
           <span class="info">
             <span class="nm">${c.name}</span>
             <span class="td"><b>${id}</b></span>
             ${ph?`<span class="ph">${ph}</span>`:""}
-            <span class="g">Grad ${fmt(P(c.grad))} · ${dtg>=0?dtg+"d":"—"}</span>
+            <span class="g">Grad ${fmt(P(c.grad))} · ${dtg>=0?dtg+"d":"-"}${c.plan?` <span class="planchip">PLANNING ONLY</span>`:""}</span>
+            <span class="more">${ex?"&#9652; hide MPP dates":"&#9662; MPP dates"}</span>
+            ${ex?mppBlock(c):""}
           </span>
         </div>`;
   });
   const r=document.getElementById('rail');
   r.innerHTML=h;
   r.querySelectorAll('.rl[data-co]').forEach(el=>{
-    el.onclick=()=>{ME=el.dataset.co;document.getElementById('me').value=ME;render();};
+    el.onclick=()=>{const co=el.dataset.co;
+      if(ME!==co){ME=co;EXP=co;} else EXP=(EXP===co?null:co);
+      render();};
   });
 }
 const wkLabel=i=>SEQ[i].wk==="F"?"Forming":"Week "+SEQ[i].wk;
@@ -752,6 +883,8 @@ function renderMobile(W,at){
       `<div class="msec agmsec"><span>Agenda</span>${agxBtn}</div>`+
       agenda(aLo,aHi,at,me)+
     `</div>`;
+  const _ah=box.querySelector('.agmsec');
+  if(_ah) box.style.setProperty('--agtop',_ah.offsetHeight+'px');
 
   box.querySelectorAll('.mg td.c[data-i]').forEach(td=>{
     td.onclick=()=>openSheet(+td.dataset.i);
@@ -824,12 +957,14 @@ function mCell(cl,at,me,lo,hi,extra){
   const evs=cl.items.filter(Boolean);
   const CAP = vis.length ? 3 : 4;      /* leave room for the puck strip */
   const shown=evs.slice(0,CAP).map(t=>{
+    const o="";
     if(t[0]==="*"){const[x,c]=t.slice(1).split("|");
-      return `<span class="mev h hl-${c}">${x}</span>`;}
-    return `<span class="mev">${t}</span>`;}).join("");
+      return `<span class="mev h hl-${c} ${o}">${x}</span>`;}
+    return `<span class="mev ${o}">${t}</span>`;}).join("");
   const extraN=evs.length-CAP;
 
-  return `<td class="c ${extra} ${cl.bg||""} ${cur?"here":""} ${cl.openBottom?"nb":""}" data-i="${i}">`+
+  const mh=holOf(me,d);
+  return `<td class="c ${extra} ${cl.bg||""} ${cur?"here":""} ${cl.openBottom?"nb":""} ${mh?"hol":""}" data-i="${i}">`+
     `<span class="id">${cl.id}</span>`+
     (d?`<span class="dt">${d.getDate()}</span>`:"")+
     (cl.tag?`<span class="mev h hl-${cl.tag.split("|")[1]}">${cl.tag.split("|")[0]}</span>`:"")+
@@ -842,7 +977,8 @@ function mCell(cl,at,me,lo,hi,extra){
 
 /* ---- tap sheet ---- */
 function openSheet(i){
-  const s=SEQ[i], cl=s.cell;
+  SHEET_I=i;
+  const s=SEQ[i], cl=s.cell; DIM=isSplit(cl);
   const me=DATA.cos.filter(c=>c.co===ME)
         .find(c=>VIEW>=P(c.ship)&&VIEW<=P(c.grad));
   const d=me?dateOf(me,i):null;
@@ -852,21 +988,15 @@ function openSheet(i){
   const act=active(VIEW);
   const on=act.filter(c=>posOf(c,VIEW)===i);
 
-  const tmap=cl.tm||{};
-  let lis="", anyEv=false;
-  cl.items.forEach((t,ix)=>{
-    if(!t) return; anyEv=true;
-    const tc=tmap[String(ix)]?`<span class="tm">${tmap[String(ix)]}</span>`:"";
-    if(t[0]==="*"){const[x,c]=t.slice(1).split("|");
-      lis+=`<li class="hl"><span class="hl-${c}">${x}</span>${tc}</li>`;}
-    else lis+=`<li>${t}${tc}</li>`;
-  });
-  if(!anyEv) lis=`<li class="none">No scheduled events</li>`;
+  const tmap=tmOf(cl)||{};
+  let lis=evList(cl);
 
   document.getElementById('sheetBody').innerHTML=
+    holBan(holOf(me,d))+
+    (isSplit(cl)?`<div style="margin:0 0 10px">${serPair()}</div>`:"")+
     `<h4>Events</h4><ul class="evl">${lis}</ul>`+
     ((s.band||cl.span)?`<span class="bandpill">${s.band||cl.span}`+
-      (cl.span&&tmap.span?` ${tmap.span}`:"")+`</span>`:"")+
+      `</span>`:"")+
     (on.length?`<div class="cos"><h4>On this cell</h4>`+on.map(c=>
        `<div class="dco ${c.co===ME?"me":""}"><span class="dot">${c.co}</span>`+
        `<span class="t"><b>${c.name}</b> · grad ${fmt(P(c.grad))}</span></div>`
@@ -876,7 +1006,7 @@ function openSheet(i){
     `<div class="r1"><span class="tid">${cl.id}</span>`+
     (d?`<span class="dd">${WDF[d.getDay()]}, ${fmt(d)}</span>`:"")+
     `</div><span class="wl">${s.wk==="F"?"Forming":"Week "+s.wk}`+
-    (cl.tag&&tmap.tag?` &nbsp;·&nbsp; ${cl.tag.split("|")[0]} ${tmap.tag}`:"")+`</span>`;
+    `</span>`;
 
   document.getElementById('veil').classList.add('on');
   document.getElementById('sheet').classList.add('on');
@@ -937,10 +1067,10 @@ function renderDPopContent(){
 function renderDPopBtns(){
   const box=document.getElementById('dpopBtns');
   if(!box) return;
-  box.innerHTML = DPOP_EXPANDED
+  box.innerHTML = (DPOP_EXPANDED
     ? `<button class="dptop" id="dpopTop">&uarr; Return to top</button>`+
       `<button class="dptop" id="dpopShow">Show less</button>`
-    : `<button class="dptop" id="dpopShow">Show all</button>`;
+    : `<button class="dptop" id="dpopShow">Show all</button>`);
   const t=document.getElementById('dpopTop');
   if(t) t.onclick=()=>{
     const b=document.getElementById('dpopBody');
@@ -956,11 +1086,27 @@ function agenda(lo,hi,at,me){
              "AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
   const WD=["SUN","MON","TUE","WED","THU","FRI","SAT"];
   const tk=key(VIEW);
-  let h='<div class="agenda">', curMon=null, lastBand=null;
+  let h='<div class="agenda">', curMon=null, lastBand=null, inHol=false;
 
   for(let i=lo;i<=hi;i++){
-    const s=SEQ[i], cl=s.cell;
+    const s=SEQ[i], cl=s.cell; DIM=isSplit(cl);
     const d=me?dateOf(me,i):null;
+
+    /* consecutive holiday days share one bordered block with a sticky bar */
+    const hn=holOf(me,d);
+    if(hn&&!inHol){
+      let j=i; const names=[];
+      while(j<=hi){ const n=holOf(me,dateOf(me,j)); if(!n) break;
+        if(!names.includes(n)) names.push(n); j++; }
+      const d2=dateOf(me,j-1);
+      const rng=(j-1>i)?(d.getMonth()===d2.getMonth()
+          ? `${String(d.getDate()).padStart(2,'0')}-${fmtS(d2)}`
+          : `${fmtS(d)} - ${fmtS(d2)}`):fmtS(d);
+      h+=`<div class="holgrp"><div class="holhd"><b>&#9888; HOLIDAY ${rng}</b>`+
+         `<span>${names.join(", ")}</span>`+
+         `<span>Standard MTS shown. Check for a published holiday MTS.</span></div>`;
+      inHol=true;
+    }else if(!hn&&inHol){ h+=`</div>`; inHol=false; }
 
     if(d){ const mk=d.getFullYear()+"-"+d.getMonth();
       if(mk!==curMon){ curMon=mk;
@@ -968,7 +1114,7 @@ function agenda(lo,hi,at,me){
 
     const bnd = s.band || (cl.span||null);
     if(bnd && bnd!==lastBand){
-      const bt = cl.span && cl.tm && cl.tm.span ? ` <span class="btm">${cl.tm.span}</span>` : "";
+      const bt = "";
       h+=`<div class="aband">${bnd}${bt}</div>`;
     }
     lastBand=bnd;
@@ -977,16 +1123,8 @@ function agenda(lo,hi,at,me){
     const vis=SHOWALL?here:here.filter(c=>c.co===ME);
     const isToday=d && key(d)===tk;
     const isSun=d?d.getDay()===0:(s.di===6);
-    const tmap=cl.tm||{};
-    let lis="", anyEv=false;
-    cl.items.forEach((t,ix)=>{
-      if(!t) return; anyEv=true;
-      const tc=tmap[String(ix)]?`<span class="tm">${tmap[String(ix)]}</span>`:"";
-      if(t[0]==="*"){const[x,c]=t.slice(1).split("|");
-        lis+=`<li class="hl"><span class="hl-${c}">${x}</span>${tc}</li>`;}
-      else lis+=`<li>${t}${tc}</li>`;
-    });
-    if(!anyEv) lis=`<li class="none">No scheduled events</li>`;
+    const tmap=tmOf(cl)||{};
+    let lis=evList(cl);
 
     h+=`<div class="ad ${isToday?"today":""} ${isSun?"sun":""}">
           <div class="dbox">
@@ -994,11 +1132,10 @@ function agenda(lo,hi,at,me){
             <div class="dn">${d?d.getDate():"·"}</div>
           </div>
           <div class="body">
+            ${isSplit(cl)?`<div class="serrow"><span>Series track day</span>${serPair()}</div>`:""}
             <div class="hdr">
               <span class="tid">${cl.id}</span>
               <span class="wkl">${s.wk==="F"?"Forming":"Week "+s.wk}</span>
-              ${cl.tag?tagHtml(cl.tag):""}
-              ${cl.tag&&tmap.tag?`<span class="tm">${tmap.tag}</span>`:""}
               ${vis.map(c=>`<span class="chip ${c.co===ME?"me":""}">`+
                   `<i>${c.co}</i>${c.name}</span>`).join("")}
             </div>
@@ -1006,17 +1143,450 @@ function agenda(lo,hi,at,me){
           </div>
         </div>`;
   }
+  if(inHol) h+=`</div>`;
   return h+"</div>";
 }
 
+
+/* ================= v3 additions ================= */
+const M3=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const WD3=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmtR=(a,b)=>{const x=P(a),y=P(b);
+  return x.getMonth()===y.getMonth()
+    ? `${String(x.getDate()).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')} ${M3[y.getMonth()]}`
+    : `${fmtS(x)} - ${fmtS(y)}`;};
+const LETTERS=[...new Set(DATA.cos.map(c=>c.co))].sort();
+DATA.cos.forEach(c=>{c.holSet=new Set(c.hol||[]);});
+
+/* ---- series (Lead / Follow) ---- */
+let SER="L", EXP=null;
+/* items the Matrix labels (L) or (F) belong to one series only */
+let DIM=false;   /* set per day: only series-track days dim the other series */
+const oth=t=>{if(!DIM)return false;const m=/\((L|F)\)\s*(\|\w)?$/.exec(t||"");return !!m&&m[1]!==SER;};
+const SER_RE=/\((L|F)\)\s*(\|\w)?$/;
+/* series-track days come straight from the MTS: the LEAD and FOLLOW boxes
+   for that training day differ. Where they match, the day is company track. */
+const SPLIT=new Set(DATA.split||[]);
+const isSplit=cl=>!!cl&&SPLIT.has(cl.id);
+/* times for a day. Series-track day: the selected series' times. Any other
+   day where a time differs between the series: both are shown on that line,
+   so no toggle is needed. */
+function tmOf(cl){
+  const tm=cl.tm||{};
+  if(!cl.tf) return tm;
+  if(isSplit(cl)) return SER==="F"?cl.tf:tm;
+  return tmBoth(cl);
+}
+/* both series' times on one line; the grid always uses this, so the grid
+   never changes when Lead/Follow is toggled */
+function tmBoth(cl){
+  const tm=cl.tm||{};
+  if(!cl.tf) return tm;
+  if(cl._both) return cl._both;
+  const o={};
+  new Set(Object.keys(tm).concat(Object.keys(cl.tf))).forEach(k=>{
+    const a=tm[k], b=cl.tf[k];
+    o[k]=(a===b)?a:((a?"L "+a:"")+(a&&b?" · ":"")+(b?"F "+b:""));
+  });
+  cl._both=o; return o;
+}
+const rangeSplit=(lo,hi)=>{for(let i=Math.max(0,lo);i<=Math.min(SEQ.length-1,hi);i++)
+  if(isSplit(SEQ[i].cell)) return true; return false;};
+const serPair=()=>`<span class="serpair">`+
+  `<button class="serbtn ${SER==="L"?"on":""}" data-ser="L">Lead</button>`+
+  `<button class="serbtn ${SER==="F"?"on":""}" data-ser="F">Follow</button></span>`;
+
+/* ---- one events list per day for the popup, tap sheet, agenda and day view:
+   Matrix event lines + the header tag (haircuts, name tapes, deliveries) +
+   the Crucible bar, sorted by start time. Untimed lines go last, in Matrix
+   order. Call with DIM already set for the day. ---- */
+function dayEvents(cl){
+  const tmap=tmOf(cl), out=[];
+  const add=(raw,k)=>{
+    if(!raw) return;
+    let label=raw, color=null;
+    if(raw[0]==="*"){ const p=raw.slice(1).split("|"); label=p[0]; color=p[1]; }
+    else if(k==="tag"){ const p=raw.split("|"); label=p[0]; color=p[1]||null; }
+    const o=oth(raw), tm=o?null:(tmap[k]||null);
+    const m=tm&&/(\d{4})/.exec(tm);
+    out.push({label,color,tm,o,key:m?+m[1]:9999,ord:out.length});
+  };
+  if(cl.tag) add(cl.tag,"tag");
+  cl.items.forEach((t,ix)=>add(t,String(ix)));
+  if(cl.span) add(cl.span.charAt(0)+cl.span.slice(1).toLowerCase(),"span");
+  out.sort((a,b)=>(a.key-b.key)||(a.ord-b.ord));
+  return out;
+}
+function evList(cl){
+  const ev=dayEvents(cl);
+  if(!ev.length) return `<li class="none">No scheduled events</li>`;
+  return ev.map(e=>{
+    const tc=e.tm?`<span class="tm">${e.tm}</span>`:"";
+    return e.color
+      ? `<li class="hl ${e.o?"oth":""}"><span class="hl-${e.color}">${e.label}</span>${tc}</li>`
+      : `<li class="${e.o?"oth":""}">${e.label}${tc}</li>`;
+  }).join("");
+}
+
+/* ---- holidays: every federal holiday (actual + observed day) plus the
+   days the MPP shades green ("impacted by holiday period") per company ---- */
+const FED=new Map();
+(function(){
+  const nth=(y,m,wd,n)=>{const d=new Date(y,m,1);
+    d.setDate(1+((wd-d.getDay()+7)%7)+7*(n-1));return d;};
+  const lastMon=(y,m)=>{const d=new Date(y,m+1,0);
+    d.setDate(d.getDate()-((d.getDay()+6)%7));return d;};
+  const put=(d,n)=>{if(!FED.has(iso(d)))FED.set(iso(d),n);};
+  const fixed=(y,m,dd,n)=>{const d=new Date(y,m,dd);put(d,n);
+    if(d.getDay()===6)put(addDays(d,-1),n+" (observed)");
+    if(d.getDay()===0)put(addDays(d,1),n+" (observed)");};
+  for(let y=2024;y<=2031;y++){
+    fixed(y,0,1,"New Year's Day");
+    put(nth(y,0,1,3),"Martin Luther King Jr. Day");
+    put(nth(y,1,1,3),"Presidents Day");
+    put(lastMon(y,4),"Memorial Day");
+    fixed(y,5,19,"Juneteenth");
+    fixed(y,6,4,"Independence Day");
+    put(nth(y,8,1,1),"Labor Day");
+    put(nth(y,9,1,2),"Columbus Day");
+    fixed(y,10,11,"Veterans Day");
+    put(nth(y,10,4,4),"Thanksgiving Day");
+    fixed(y,11,25,"Christmas Day");
+  }
+})();
+function holOf(co,d){
+  if(!d) return null;
+  const k=iso(d), f=FED.get(k);
+  if(f) return f;
+  if(co&&co.holSet&&co.holSet.has(k)) return "MPP holiday period";
+  return null;
+}
+const holBan=n=>n?`<div class="holb"><b>&#9888; HOLIDAY</b> (${n}). `+
+  `Standard MTS shown. Check for a published holiday MTS.</div>`:"";
+
+/* ---- company lookups ---- */
+const cycAt=(co,when)=>DATA.cos.filter(c=>c.co===co)
+  .find(c=>when>=P(c.ship)&&when<=P(c.grad))||null;
+const srcLabel=c=>(c.src==="27"?DATA.src["27"]:DATA.src["26"])+(c.plan?" · PLANNING ONLY":"");
+
+function mppBlock(c){
+  const g=x=>c.holSet.has(x);
+  const row=(l,v,h)=>`<div><i>${l}</i><span class="${h?"hd":""}">${v}</span></div>`;
+  let h=`<div class="mpp">`+
+    row("Pickup",fmt(P(c.pickup)),g(c.pickup))+
+    row("TD-1",fmt(P(c.td1)),g(c.td1));
+  if(c.ph){
+    const any=(a,b)=>{let x=P(a);const y=P(b);
+      while(x<=y){if(g(iso(x)))return true;x=addDays(x,1);}return false;};
+    h+=row("Grass",fmtR(...c.ph.grass),any(...c.ph.grass))+
+       row("Table One",fmtR(...c.ph.t1),any(...c.ph.t1))+
+       row("Table Two",fmtR(...c.ph.t2),any(...c.ph.t2))+
+       row("BWT",fmtR(...c.ph.bwt),any(...c.ph.bwt))+
+       row("Rappel",fmtS(P(c.ph.rap)),g(c.ph.rap))+
+       row("Crucible",fmtR(...c.ph.crux),any(...c.ph.crux));
+  }
+  h+=row("Grad",fmt(P(c.grad)),g(c.grad))+row("SOI",fmt(P(c.soi)),false)+
+     `<span class="src">${srcLabel(c)}</span></div>`;
+  return h;
+}
+
+/* ---- summary strip for the selected company ---- */
+function renderStrip(){
+  const box=document.getElementById('strip'); if(!box) return;
+  const mine=DATA.cos.filter(c=>c.co===ME).sort((a,b)=>P(a.pickup)-P(b.pickup));
+  const cur=cycAt(ME,VIEW);
+  const kv=(k,v)=>`<span><span class="sk">${k}</span><span class="sv">${v}</span></span>`;
+  const days=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-
+     Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAYMS);
+  let h=`<span class="sn">${coName(ME)}</span>`;
+  if(cur){
+    const i=posOf(cur,VIEW);
+    const nxt=mine.find(c=>P(c.pickup)>P(cur.grad));
+    h+=kv("Today",i!==null?`${SEQ[i].cell.id} · ${wkLabel(i)}`:"Receiving")+
+       kv("Grad",`${fmt(P(cur.grad))} · ${days(VIEW,P(cur.grad))}d`)+
+       (nxt?kv("Next pickup",fmt(P(nxt.pickup)))+
+            kv("Break",days(P(cur.grad),P(nxt.pickup))+"d")
+           :kv("Next pickup","not in MPP yet"));
+    const hn=holOf(cur,VIEW);
+    if(hn) h+=`<span class="holchip">&#9888; HOLIDAY: check holiday MTS</span>`;
+    if(cur.plan||(nxt&&nxt.plan)) h+=`<span class="planchip">PLANNING ONLY</span>`;
+  }else{
+    const prev=mine.filter(c=>P(c.grad)<VIEW).pop();
+    const nxt=mine.find(c=>P(c.ship)>VIEW);
+    h+=kv("Status","Between cycles")+
+       (prev?kv("Last grad",fmt(P(prev.grad))):"")+
+       (nxt?kv("Next pickup",`${fmt(P(nxt.pickup))} · ${days(VIEW,P(nxt.pickup))}d`)
+           :kv("Next pickup","not in MPP yet"));
+    if(nxt&&nxt.plan) h+=`<span class="planchip">PLANNING ONLY</span>`;
+  }
+  h+=`<span class="asof">as of ${WD3[VIEW.getDay()]} ${fmt(VIEW)}</span>`;
+  box.innerHTML=h;
+}
+
+/* ---- remembered choices: link (#co=K&ser=F) first, then browser storage ---- */
+function readPrefs(){
+  let co=null, ser=null;
+  const hs=String(location.hash||"");
+  const m=/co=([A-Za-z])/.exec(hs); if(m) co=m[1].toUpperCase();
+  const s=/ser=([LFlf])/.exec(hs); if(s) ser=s[1].toUpperCase();
+  try{ if(!co) co=localStorage.getItem('rtr_co');
+       if(!ser) ser=localStorage.getItem('rtr_ser'); }catch(e){}
+  if(co&&LETTERS.includes(co)) ME=co;
+  if(ser==="L"||ser==="F") SER=ser;
+}
+function savePrefs(){
+  const h="#co="+ME+(SER==="F"?"&ser=F":"");
+  if(location.hash!==h){
+    try{ history.replaceState(null,"",h); }
+    catch(e){ try{ location.hash=h; }catch(_){ } }
+  }
+  try{ localStorage.setItem('rtr_co',ME); localStorage.setItem('rtr_ser',SER); }catch(e){}
+}
+let SHEET_I=null;
+function setSer(v){
+  if(v!=="L"&&v!=="F") return;
+  SER=v;
+  const dOpen=document.getElementById('dpop').classList.contains('on');
+  const sOpen=document.getElementById('sheet').classList.contains('on');
+  const ex=DPOP_EXPANDED;
+  render();
+  if(dOpen&&DPOP_ANCHOR!==null){ DPOP_EXPANDED=ex; renderDPopContent();
+    document.getElementById('dveil').classList.add('on');
+    document.getElementById('dpop').classList.add('on'); }
+  if(sOpen&&SHEET_I!==null) openSheet(SHEET_I);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-ser]');
+  if(b){ e.stopPropagation(); setSer(b.dataset.ser); }
+});
+window.addEventListener('hashchange',()=>{ readPrefs(); render(); });
+
+/* ================= search ================= */
+const prepQ=s=>String(s||"").toLowerCase().replace(/m\W*16/g,"m16")
+  .replace(/h\W*cuts?\b/g,"haircuts").replace(/hair\s*cuts?/g,"haircuts")
+  .replace(/[^a-z0-9]+/g," ").trim();
+const ALIAS={crux:["crucible"],grad:["graduation"],hc:["haircuts"],cuts:["haircuts"],
+  rifle:["table"],range:["table"],shooting:["table"],swim:["water","mcwst"],
+  shots:["inoculations"],shot:["inoculations"],vaccine:["inoculations"],
+  church:["religious"],chapel:["religious"],pics:["photos","photo"],
+  pictures:["photos","photo"],picture:["photos","photo"],ega:["emblem"],
+  eagle:["emblem"],test:["exam","testing"],uniform:["clothing"],
+  uniforms:["clothing"],fitting:["clothing"],libo:["liberty"],bank:["nfcu"],
+  px:["mcx"],exchange:["mcx"],hump:["hike"],dentist:["dental"],tower:["rappel"],
+  ocourse:["o"],confidence:["confidence"],family:["family","fam"],
+  one:["1","one"],two:["2","two"],"1":["1","one","i"],"2":["2","two","ii"],
+  written:["written","wr","wrt"],obstacle:["o"],fast:["fast"],pt:["pt","physical"]};
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=[]; for(let j=0;j<=n;j++) p[j]=j;
+  for(let i=1;i<=m;i++){ const c=[i];
+    for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+    p=c; }
+  return p[n];
+}
+function wordScore(t,w){
+  if(t===w) return 4;
+  if(/^\d+$/.test(t)) return 0;                 /* numbers must match exactly */
+  if(t.length>=2&&w.startsWith(t)) return 3;
+  if(t.length>=3&&w.includes(t)) return 2;
+  const tol=t.length>=6?2:(t.length>=4?1:0);
+  if(tol&&(lev(t,w)<=tol||(w.length>t.length&&lev(t,w.slice(0,t.length))<=tol))) return 1;
+  return 0;
+}
+function tokScore(t,words){
+  let best=0;
+  [t].concat(ALIAS[t]||[]).forEach(a=>words.forEach(w=>{
+    const s=wordScore(a,w); if(s>best) best=s; }));
+  return best;
+}
+const MPPBAND={"MCCMP GRASS WEEK":1,"MCCMP TABLE ONE":1,"MCCMP TABLE TWO":1,
+               "BASIC WARRIOR TRAINING":1};
+function cycEntries(c){
+  if(c._ev) return c._ev;
+  const out=[];
+  const push=(label,d,i,mpp)=>{ if(d) out.push({label,
+      words:prepQ(label).split(" ").filter(Boolean),d,i,mpp,c}); };
+  let lastBand=null;
+  SEQ.forEach((s,i)=>{
+    const cl=s.cell, d=dateOf(c,i);
+    cl.items.forEach(t=>{ if(!t) return;
+      const lab=t[0]==="*"?t.slice(1).split("|")[0]:t;
+      if(/^graduation$/i.test(lab)||/^rappel/i.test(lab)) return;   /* MPP-dated */
+      push(lab,d,i,false); });
+    if(cl.tag) push(cl.tag.split("|")[0],d,i,false);
+    if(s.band&&s.band!==lastBand&&!MPPBAND[s.band]) push(s.band,d,i,false);
+    lastBand=s.band;
+  });
+  const mp=(label,isoD)=>{ const d=P(isoD); push(label,d,posOf(c,d),true); };
+  if(c.ph){
+    mp("Grass Week (MCCMP)",c.ph.grass[0]);
+    mp("Table One starts (MCCMP Table 1)",c.ph.t1[0]);
+    mp("Table Two starts (MCCMP Table 2)",c.ph.t2[0]);
+    mp("Basic Warrior Training (BWT)",c.ph.bwt[0]);
+    mp("Rappel / FAST Rope",c.ph.rap);
+    mp("Crucible",c.ph.crux[0]);
+  }
+  mp("Graduation",c.grad);
+  mp("SOI report date",c.soi);
+  c._ev=out; return out;
+}
+let VOCAB=null;
+function vocab(){
+  if(VOCAB) return VOCAB;
+  const s=new Set();
+  cycEntries(DATA.cos[0]).forEach(e=>e.words.forEach(w=>s.add(w)));
+  VOCAB=[...s]; return VOCAB;
+}
+const CONAMES=LETTERS.map(l=>({l,n:coName(l).toLowerCase()}));
+function parseQ(q){
+  let toks=prepQ(q).split(" ").filter(Boolean), co=null;
+  const vHas=t=>vocab().some(w=>w.startsWith(t));
+  for(let k=0;k<toks.length&&!co;k++){
+    const t=toks[k]; let hit=null;
+    if(t.length===1){
+      const L=t.toUpperCase();
+      const edge=(k===0)||(k===toks.length-1&&L!=="I");
+      if(LETTERS.includes(L)&&edge) hit=L;
+    }else if(t.length>=3){
+      const full=CONAMES.find(x=>x.n===t||(x.n==="fox"&&t==="foxtrot"));
+      if(full) hit=full.l;
+      else if(!vHas(t)){
+        const pre=CONAMES.find(x=>x.n.startsWith(t));
+        if(pre) hit=pre.l;
+        else if(t.length>=4){
+          const fz=CONAMES.find(x=>lev(t,x.n)<=(t.length>=6?2:1));
+          if(fz&&!vocab().some(w=>lev(t,w)<=1)) hit=fz.l;
+        }
+      }
+    }
+    if(hit){ co=hit; toks.splice(k,1); }
+  }
+  return {co,toks};
+}
+function matchCycle(c,toks){
+  const res=[];
+  cycEntries(c).forEach(e=>{
+    let tot=0;
+    for(const t of toks){ const s=tokScore(t,e.words); if(!s) return; tot+=s; }
+    res.push({e,score:tot/Math.max(1,toks.length)});
+  });
+  return res;
+}
+function searchCo(co,toks,limitCycles){
+  const cyc=DATA.cos.filter(c=>c.co===co).sort((a,b)=>P(a.pickup)-P(b.pickup));
+  const cur=cycAt(co,VIEW);
+  const up=cyc.filter(c=>P(c.ship)>VIEW);
+  const past=cyc.filter(c=>P(c.grad)<VIEW).reverse();
+  let order=[].concat(cur?[cur]:[],up,past);
+  if(limitCycles) order=order.slice(0,limitCycles);
+  const groups=[];
+  order.forEach(c=>{
+    let r=matchCycle(c,toks); if(!r.length) return;
+    const top=Math.max(...r.map(x=>x.score));
+    r=r.filter(x=>x.score>=top-0.75);              /* drop weak near-misses */
+    r.sort((a,b)=>{
+      if(c===cur){ const af=a.e.d>=VIEW, bf=b.e.d>=VIEW;
+        if(af!==bf) return af?-1:1; }
+      return (b.score-a.score)||(a.e.words.length-b.e.words.length)||(a.e.d-b.e.d); });
+    const tag=c===cur?"current cycle":(P(c.ship)>VIEW?"upcoming cycle":"past cycle");
+    groups.push({c,tag,rows:r});
+  });
+  return groups;
+}
+const QUICK=["Initial Drill","Table 1 Qualification","Crucible","Final Drill","Graduation"];
+let QALL=false, QMORE=false;
+function renderSearch(){
+  const inp=document.getElementById('q'), box=document.getElementById('qres');
+  const raw=inp.value;
+  document.getElementById('qx').style.display=raw?"block":"none";
+  if(!raw.trim()){
+    if(document.activeElement===inp){
+      box.className="qres on";
+      box.innerHTML=`<div class="qh"><span>Quick search for ${coName(ME)}</span></div>`+
+        `<div class="qchips">`+QUICK.map(x=>`<button class="qchip" data-q="${x}">${x}</button>`).join("")+`</div>`;
+    }else{ box.className="qres"; box.innerHTML=""; }
+    return;
+  }
+  const {co,toks}=parseQ(raw);
+  const who=co||ME;
+  let h=`<div class="qh"><span>Results for ${coName(who)}`+
+        (co?"":" (selected company)")+`</span><span>tap a result to go to that day</span></div>`;
+  if(!toks.length){
+    h+=`<div class="qnone">Type an event after the company, for example "${who} final drill".</div>`;
+    box.className="qres on"; box.innerHTML=h; return;
+  }
+  const rowH=(x,past)=>{const e=x.e, hn=holOf(e.c,e.d);
+    return `<div class="qr ${past?"past":""}" data-co="${e.c.co}" data-d="${iso(e.d)}" data-i="${e.i===null?"":e.i}">`+
+      `<span class="dot">${e.c.co}</span>`+
+      `<span class="qt">${e.label}`+
+        `<span class="qd">${WD3[e.d.getDay()]} ${fmt(e.d)}`+
+        (e.i!==null&&e.i!==undefined?` · ${SEQ[e.i].cell.id}`:"")+
+        (e.mpp?" · MPP date":"")+
+        (hn?` <span class="holchip">HOLIDAY</span>`:"")+
+        (e.c.plan?` <span class="planchip">PLANNING ONLY</span>`:"")+
+        `</span></span><span class="go">&rsaquo;</span></div>`;};
+  const groups=searchCo(who,toks,0);
+  let n=0, hidden=0;
+  const CAP=QMORE?400:10;
+  groups.forEach(g=>{
+    let gh="";
+    g.rows.forEach(x=>{ if(n<CAP){ gh+=rowH(x,g.tag==="past cycle"); n++; } else hidden++; });
+    if(gh) h+=`<div class="qg">${g.c.name} · ${g.tag} · pickup ${fmt(P(g.c.pickup))}</div>`+gh;
+  });
+  if(!n) h+=`<div class="qnone">No match for ${coName(who)}. Try fewer words, for example "final", "drill" or "pft".</div>`;
+  if(hidden) h+=`<button class="qmore" id="qmoreBtn">Show ${hidden} more</button>`;
+  if(!co){
+    if(QALL){
+      LETTERS.filter(l=>l!==who).forEach(l=>{
+        searchCo(l,toks,1).forEach(g=>{
+          h+=`<div class="qg">${g.c.name} · ${g.tag} · pickup ${fmt(P(g.c.pickup))}</div>`+
+             g.rows.slice(0,3).map(x=>rowH(x,false)).join("");
+        });
+      });
+    }else h+=`<button class="qmore" id="qallBtn">Show other companies</button>`;
+  }
+  box.className="qres on"; box.innerHTML=h;
+}
+function jumpTo(co,isoD,i){
+  ME=co; VIEW=P(isoD); VIEW.setHours(0,0,0,0);
+  document.getElementById('q').value=""; QALL=false; QMORE=false;
+  document.getElementById('q').blur();
+  syncDt(); render(); renderSearch();
+  if(i===""||i===null||i===undefined) return;
+  if(window.matchMedia&&window.matchMedia('(min-width:901px)').matches) openDPop(+i);
+  else openSheet(+i);
+}
+function initSearch(){
+  const inp=document.getElementById('q'), box=document.getElementById('qres');
+  inp.addEventListener('input',()=>{QALL=false;QMORE=false;renderSearch();});
+  inp.addEventListener('focus',renderSearch);
+  inp.addEventListener('blur',()=>setTimeout(renderSearch,250));
+  document.getElementById('qx').onclick=()=>{inp.value="";QALL=false;QMORE=false;renderSearch();};
+  box.addEventListener('mousedown',e=>e.preventDefault());   /* keep focus */
+  box.addEventListener('click',e=>{
+    const chip=e.target.closest('.qchip');
+    if(chip){ inp.value=chip.dataset.q; renderSearch(); return; }
+    if(e.target.closest('#qallBtn')){ QALL=true; renderSearch(); return; }
+    if(e.target.closest('#qmoreBtn')){ QMORE=true; renderSearch(); return; }
+    const r=e.target.closest('.qr');
+    if(r) jumpTo(r.dataset.co,r.dataset.d,r.dataset.i);
+  });
+}
+
 /* ---------- controls ---------- */
+readPrefs();
+if(window.matchMedia&&window.matchMedia('(min-width:901px)').matches) EXP=ME;
+document.getElementById('srcbox').textContent=
+  "Company dates: "+DATA.src["27"]+" (from OCT 26) · "+DATA.src["26"]+" (history)";
+initSearch();
 const sel=document.getElementById('me');
 [...new Set(DATA.cos.map(c=>c.co))].sort().forEach(co=>{
   const o=document.createElement('option');
   o.value=co;o.textContent=`${co} - ${coName(co)}`;
   if(co===ME)o.selected=true;sel.appendChild(o);
 });
-sel.onchange=e=>{ME=e.target.value;render();};
+sel.onchange=e=>{ME=e.target.value;EXP=(EXP?ME:null);render();renderSearch();};
 
 document.getElementById('seg').onclick=e=>{
   const b=e.target.closest('button'); if(!b)return;
@@ -1048,5 +1618,6 @@ document.addEventListener('keydown',e=>{
 
 syncDt();render();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39e2595d97fa4e8c9ab98304b77e709b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
